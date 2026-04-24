@@ -6,7 +6,7 @@
 */
 
 import { jsPDF } from "jspdf";
-import 'jspdf-autotable';
+import autoTable from "jspdf-autotable";
 import sharp from 'sharp';
 
 import { modeloReporte } from '../Models/ReportesModelo.js';
@@ -104,44 +104,38 @@ export async function generarPDF(req, res, next) {
 
         // Título del documento
         doc.setFontSize(9);
-        doc.text(`HOSPITAL MARÍA, ESPECIALIDADES PEDIATRICAS 
+        doc.text(`HOSPITAL RIOS 
 DEPARTAMENTO DE FARMACOTERAPIA 
-FARMACIA DOSIS UNITARIA 
-CONTROL DIARIO DE PREPARACIONES INTRAVENOSAS 
-DGC/UGA-D-FARM-FOU/R-XXX/V-001`,
+FARMACIA  
+CONTROL DIARIO DE PREPARACIONES INTRAVENOSAS`,
             140, 20, { align: 'center' });
 
         doc.text(`SALA: ${sala}`, 18, 47, { align: 'left' });
         const formattedDate = today.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
         doc.text(`FECHA: ${formattedDate}`, 210, 47, { align: 'center' });
 
-        const imgLeft = await loadImageAsBase64('./images/logo1.jpeg');
-        const imgRight = await loadImageAsBase64('./images/logo2.jpeg');
+        const imgLeft = await loadImageAsBase64('./images/logo1.png');
 
         const imgWidth = 25;
         const imgHeight = 25;
 
         // Imagen izquierda
-        doc.addImage(imgLeft, 'JEPG', 20, 10, imgWidth, imgHeight);
-
-        // Imagen derecha
-        doc.addImage(imgRight, 'JEPG', 270 - imgWidth - 20, 15, imgWidth, imgHeight - 5);
-
+        doc.addImage(imgLeft, 'PNG', 20, 10, imgWidth, imgHeight);
 
         const datosMod = datos.map((item, index) => ([
             index + 1,
-            item['Expediente'] || '',
-            item['Medico'] || '',
-            item['Medicamento'] || '',
-            item['Dosis'] || '',
+            item['expediente'] || '',
+            item['medico'] || '',
+            item['medicamento'] || '',
+            item['dosis'] || '',
             item['preparacion'] || '',
-            item['dosisPreparadas'] || '',
+            item['dosis_prep'] || '',
             '',
             '',
             ''
         ]));
 
-        doc.autoTable({
+        autoTable(doc, {
             head: [[' ', 'Paciente/Expediente', 'Médico', 'Medicamento', 'Dosis', 'Preparación', 'Jeringas preparadas', 'Hora de elaboración', 'Frascos utilizados', 'Obs']],
             body: datosMod,
             startY: 52,

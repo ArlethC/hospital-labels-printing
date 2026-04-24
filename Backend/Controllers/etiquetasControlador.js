@@ -14,7 +14,7 @@ export async function detalleEtiquetas1(req, res, next) {
         res,
         next,
         'etiqueta1',
-        modeloEtiqueta.obtenerDetalleEtiqueta1
+        (idReceta, lista) => modeloEtiqueta.obtenerDetalleEtiqueta1(idReceta, lista)
     );
 }
 
@@ -24,7 +24,7 @@ export async function detalleEtiqueta2(req, res, next) {
         res,
         next,
         'etiqueta2',
-        modeloEtiqueta.obtenerDetalleEtiqueta2
+        (idReceta, lista) => modeloEtiqueta.obtenerDetalleEtiqueta2(idReceta, lista)
     );
 }
 

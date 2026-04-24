@@ -109,43 +109,43 @@ const Recetas = () => {
 
     // Función para construir los filtros
     const createFilters = () => [
-        { name: 'Id', type: 'number', label: 'Número receta' },
-        { name: 'Expediente', type: 'text', label: 'Expediente' },
-        { name: 'Paciente', type: 'text', label: 'Paciente' },
+        { name: 'id', type: 'number', label: 'Número receta' },
+        { name: 'expediente', type: 'text', label: 'Expediente' },
+        { name: 'paciente', type: 'text', label: 'Paciente' },
         {
-            name: 'Estado',
+            name: 'estado',
             type: 'select',
             label: 'Estado',
             placeholder: 'Estado',
             options: estadosData.map((estado) => ({
-                    value: estado.Estado,
-                    label: estado.Estado,
+                    value: estado.estado,
+                    label: estado.estado,
                 })),
         },
-        { name: 'Medico', type: 'text', label: 'Médico' },
-        { name: 'FechaReceta', type: 'date', label: 'Fecha receta' },
-        { name: 'Hora', type: 'time', label: 'Hora receta' },
-        { name: 'FechaAtendido', type: 'date', label: 'Fecha atendido' },
+        { name: 'medico', type: 'text', label: 'Médico' },
+        { name: 'fecha_receta', type: 'date', label: 'Fecha receta' },
+        { name: 'hora', type: 'time', label: 'Hora receta' },
+        { name: 'fecha_atendido', type: 'date', label: 'Fecha atendido' },
         {
-            name: 'UGC',
+            name: 'ugc',
             type: 'select',
             label: 'UGC',
             placeholder: 'Todas las UGC',
             options: ugcsData.map((ugc) => ({
                     value: ugc.codigo,
-                    label: ugc.Valor,
+                    label: ugc.valor,
                 })),
         },
-        { name: 'UsuarioAtendido', type: 'text', label: 'Usuario atiende' },
-        { name: 'UsuarioAprueba', type: 'text', label: 'Usuario aprueba' },
+        { name: 'usuario_atiende', type: 'text', label: 'Usuario atiende' },
+        { name: 'usuario_aprueba', type: 'text', label: 'Usuario aprueba' },
         {
-            name: 'Modulo',
+            name: 'modulo',
             type: 'select',
             label: 'Módulo',
             placeholder: 'Módulo',
             options: modulosData.map((modulo) => ({
-                    value: modulo.Modulo,
-                    label: modulo.Modulo,
+                    value: modulo.modulo,
+                    label: modulo.modulo,
                 })),
         }
     ];
@@ -187,8 +187,9 @@ const Recetas = () => {
     };
 
     const limpiarFiltros = async () => {
-        if (sessionStorage.getItem('more') === 'false') return; 
-        sessionStorage.removeItem('more');
+        if (sessionStorage.getItem('more') !== 'false'){
+            sessionStorage.removeItem('more');
+        }
         setDatosFiltros(null);
         await actualizarDatos(1, rowsPerPage);
         setPage(0);

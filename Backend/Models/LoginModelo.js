@@ -46,10 +46,6 @@ WHERE nombre_usuario = $1`;
                 if(!esValida){
                     throw new Error('Contraseña incorrecta');
                 }
-
-                // if(password.rows[0].password_hash !== contrasena){
-                //     throw new Error('Contraseña incorrecta');
-                // }
             }
 
         } catch (error) {

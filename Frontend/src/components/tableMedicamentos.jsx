@@ -164,24 +164,24 @@ const TablaMedicamentos = ({ idReceta }) => {
     // Validar campos obligatorios para cada medicamento
     medicamentos.forEach((medicamento) => {
       const etiqueta1Item = etiqueta1.find(
-        (item) => item.id === medicamento.IdMed
+        (item) => item.id === medicamento.id_med
       );
       if (etiqueta1Item) {
         if (!etiqueta1Item.value || isNaN(etiqueta1Item.value)) {
-          newErrors[medicamento.IdMed] = {
-            ...newErrors[medicamento.IdMed],
+          newErrors[medicamento.id_med] = {
+            ...newErrors[medicamento.id_med],
             etiqueta1: "Este campo es obligatorio",
           };
         }
       }
 
       const etiqueta2Item = etiqueta2.find(
-        (item) => item.id === medicamento.IdMed
+        (item) => item.id === medicamento.id_med
       );
       if (etiqueta2Item) {
         if (!etiqueta2Item.value || isNaN(etiqueta2Item.value)) {
-          newErrors[medicamento.IdMed] = {
-            ...newErrors[medicamento.IdMed],
+          newErrors[medicamento.id_med] = {
+            ...newErrors[medicamento.id_med],
             etiqueta2: "Este campo es obligatorio",
           };
         }
@@ -226,17 +226,17 @@ const TablaMedicamentos = ({ idReceta }) => {
         try {
           //traer los datos de la etiqueta 2
           const resultado = await traerEtiqueta2(idReceta, nuevo);
-          await crearEtiquetas(nuevo);
+          const result = await crearEtiquetas(nuevo);
 
           try {
             resultado.data.forEach((obj1) => {
               nuevo.etiqueta2.forEach((obj2) => {
-                if (obj1.IdDetalleRecetaMedica === obj2.id) {
+                if (obj1.id_detalle_receta === obj2.id) {
                   obj1.cantidad = obj2.value;
                 } 
               });
 
-              obj1.Dosis = dosisEditadas[obj1.IdDetalleRecetaMedica] || obj1.Dosis;
+              obj1.dosis = dosisEditadas[obj1.id_detalle_receta] || obj1.dosis;
             });
 
             const smallLabels = await generateDocSmallLabels(resultado.data);
@@ -272,15 +272,15 @@ const TablaMedicamentos = ({ idReceta }) => {
   };
 
   const handleEditClick = (medicamento) => {
-    setEditId(medicamento.IdMed);
-    setDosisValue(medicamento.Dosis);
+    setEditId(medicamento.id_med);
+    setDosisValue(medicamento.dosis);
   };
 
   const handleSaveDosis = (medicamento) => {
-    medicamento.Dosis = dosisValue;
+    medicamento.dosis = dosisValue;
     setDosisEditadas((prev) => ({
       ...prev,
-      [medicamento.IdMed]: dosisValue.trim(),
+      [medicamento.id_med]: dosisValue.trim(),
     }));
     setEditId(null);
     setDosisValue("");
@@ -348,12 +348,12 @@ const TablaMedicamentos = ({ idReceta }) => {
               medicamentos.map((medicamento) => (
                 <TableRow
                   className="compact-table-row"
-                  key={medicamento.IdMed}
+                  key={medicamento.id_med}
                   onClick={(e) => e.stopPropagation()}
                   onMouseDown={(e) => e.stopPropagation()}
                   sx={{
                     backgroundColor:
-                      medicamento.yaImpreso === 1 ? "#F1DFF1" : "inherit",
+                      medicamento.yaimpreso === 1 ? "#F1DFF1" : "inherit",
                     overflowAnchor: "none",
                     "& td": {
                       overflowAnchor: "none",
@@ -362,14 +362,14 @@ const TablaMedicamentos = ({ idReceta }) => {
                   }}
                 >
                   <TableCell sx={{ width: "80px" }}>
-                    {medicamento.Articulo}
+                    {medicamento.articulo}
                   </TableCell>
-                  <TableCell>{medicamento.Descripcion}</TableCell>
+                  <TableCell>{medicamento.descripcion}</TableCell>
                   <TableCell sx={{ width: "80px" }}>
-                    {medicamento.Cantidad}
+                    {medicamento.cantidad}
                   </TableCell>
                   <TableCell sx={{ width: "80px" }}>
-                    {medicamento.cantidadEntrega}
+                    {medicamento.cantidad_entregada}
                   </TableCell>
                   <TableCell
                     sx={{
@@ -378,7 +378,7 @@ const TablaMedicamentos = ({ idReceta }) => {
                       wordBreak: "break-word",
                     }}
                   >
-                    {editId === medicamento.IdMed ? (
+                    {editId === medicamento.id_med ? (
                       <TextField
                         size="small"
                         fullWidth
@@ -392,7 +392,7 @@ const TablaMedicamentos = ({ idReceta }) => {
                       />
                     ) : (
                       <>
-                        <div>{medicamento.Dosis}</div>
+                        <div>{medicamento.dosis}</div>
                         <IconButton
                           size="small"
                           onClick={() => handleEditClick(medicamento)}
@@ -402,7 +402,7 @@ const TablaMedicamentos = ({ idReceta }) => {
                       </>
                     )}
                   </TableCell>
-                  <TableCell>{medicamento.Observaciones}</TableCell>
+                  <TableCell>{medicamento.observaciones}</TableCell>
                   <TableCell>
                     <MedicamentoCheckbox
                       medicamento={medicamento}

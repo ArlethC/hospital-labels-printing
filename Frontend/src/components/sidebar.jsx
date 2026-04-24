@@ -16,8 +16,6 @@ import {
     useTheme
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
-
-import logo from '../assets/Logo1.jpg';
 import CerrarSesion from '../components/logout';
 
 /**
@@ -58,17 +56,6 @@ const Sidebar = ({ links, width, toggleSidebar, entorno }) => {
                 <div>
                     <MenuIcon
                         onClick={toggleSidebar} />
-                </div>
-                <div>
-                    <img
-                        src={logo}
-                        aria-label="Logo de la Empresa"
-                        style={{
-                            maxHeight: '100%', // Asegura que el logo no exceda el contenedor
-                            maxWidth: '100%', // Ajusta el ancho máximo del logo
-                            objectFit: 'contain',
-                        }}
-                    />
                 </div>
             </div>
             <div style={{ backgroundColor: theme.palette.primary.main, padding: '5px', display: 'flex', flexDirection: 'column' }}>

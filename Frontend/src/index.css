@@ -13,10 +13,10 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --primary-main: #6200ea;
-  --primary-light: #6d31b2;
-  --primary-dark: #0a00b6;
-  --secondary-main: #03dac6;
+  --primary-main: #03dac6;
+  --primary-light: #66fff9;
+  --primary-dark: #00a896;
+  --secondary-main: #6200ea;
 }
 
 
@@ -112,8 +112,8 @@
 }
 
 .MuiTableHead-root .MuiTableCell-root {
-  background-color: var(--primary-main); /* Verde suave */
-  color: white;              /* Texto blanco */
+  background-color: var(--primary-main); 
+  color: black;              
   font-weight: bold;         /* Negrita */
   text-align: center;        /* Centrado */
 }
@@ -139,7 +139,7 @@
   max-height: 90vh; /* Limitar la altura máxima del contenedor */
   height: auto !important;
   overflow-y: auto; /* Habilitar desplazamiento vertical si es necesario */
-  border: 2px solid #6200ea; /* Púrpura más fuerte */
+  border: 2px solid #00a896; /* Púrpura más fuerte */
   border-radius: 8px;
   position: relative;
   scroll-behavior: smooth;

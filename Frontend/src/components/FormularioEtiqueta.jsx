@@ -28,7 +28,7 @@ import { obtenerEstabilidad } from '../services/etiquetas';
  * @param {String} props.dosis - dosis prescrita por el médico 
  * @param {Number} props.medicamentoId - Id del medicamento
  * @param {Function} props.onClose - Maneja el ingreso de los nuevos datos en el formulario
- * @throws errores en la validación de datos como que las dosisPreparadas sean un número menor o igual a cero
+ * @throws errores en la validación de datos como que las dosis_preparadas sean un número menor o igual a cero
 
  */
 
@@ -50,7 +50,7 @@ const MedicationForm = memo(function MedicationForm({
 
   const [datos, setDatos] = useState({
     preparacion: datosIniciales.preparacion || '',
-    dosisPrep: datosIniciales.dosisPrep || 1,
+    dosis_prep: datosIniciales.dosis_prep || 1,
     estabilidad: datosIniciales.estabilidad || '',
     id: medicamentoId || '',
   });
@@ -58,10 +58,10 @@ const MedicationForm = memo(function MedicationForm({
 
   //Variables para almacenar el error y mensaje de error que puede exitir al ingresar los datos en el formulario
   const [error, setError] = useState({
-    dosisPrep: false
+    dosis_prep: false
   });
   const [errorMessage, setErrorMessage] = useState({
-    dosisPrep: ''
+    dosis_prep: ''
   });
 
   //Funcion para obtener la lista de estabilidad 
@@ -96,19 +96,19 @@ const MedicationForm = memo(function MedicationForm({
   const handleDatos = (event) => {
     const { name, value } = event.target;
 
-    if (name === 'dosisPrep') {
+    if (name === 'dosis_prep') {
       // Validar que sea un número y mayor que 0
       const numericValue = Number(value);
       if (value !== '' && (isNaN(numericValue) || numericValue < 1)) {
-        setError(prev => ({ ...prev, dosisPrep: true }));
+        setError(prev => ({ ...prev, dosis_prep: true }));
         setErrorMessage(prev => ({
           ...prev,
-          dosisPrep: 'Ingrese un número mayor que 0'
+          dosis_prep: 'Ingrese un número mayor que 0'
         }));
         return;
       } else {
-        setError(prev => ({ ...prev, dosisPrep: false }));
-        setErrorMessage(prev => ({ ...prev, dosisPrep: '' }));
+        setError(prev => ({ ...prev, dosis_prep: false }));
+        setErrorMessage(prev => ({ ...prev, dosis_prep: '' }));
       }
     }
 
@@ -260,19 +260,19 @@ const MedicationForm = memo(function MedicationForm({
       <Box className="container-form" sx={{ width: '20%' }}>
         <Typography sx={{ minWidth: '2rem' }}>Dosis Preparadas:</Typography>
         <TextField
-          name="dosisPrep"
-          value={datos.dosisPrep}
+          name="dosis_prep"
+          value={datos.dosis_prep}
           onChange={handleDatos}
           size="small"
           type="number"
-          helperText={errorMessage.dosisPrep}
-          error={error.dosisPrep}
+          helperText={errorMessage.dosis_prep}
+          error={error.dosis_prep}
           slotProps={{
             inputProps: { min: 1 }
           }}
           fullWidth
           required
-          id={datos.dosisPrep}
+          id={datos.dosis_prep}
         />
       </Box>
       <Box className="container-form">

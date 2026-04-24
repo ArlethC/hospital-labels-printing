@@ -109,16 +109,16 @@ const Reporte2 = () => {
 
   const filtrosBox = [
     { name: 'id', type: 'number', label: 'Número receta' },
-    { name: 'Paciente', type: 'text', label: 'Paciente' },
-    { name: 'Expediente', type: 'text', label: 'Expediente' },
+    { name: 'paciente', type: 'text', label: 'Paciente' },
+    { name: 'expediente', type: 'text', label: 'Expediente' },
   ];
 
   const reporteColums = [
     { id: 'id', label: 'Número receta', },
-    { id: 'Paciente', label: 'Paciente', },
-    { id: 'Expediente', label: 'Expediente', },
-    { id: 'Descripcion', label: 'Medicamento', },
-    { id: 'cantidadEtiquetas', label: 'Cantidad de etiquetas', },
+    { id: 'paciente', label: 'Paciente', },
+    { id: 'expediente', label: 'Expediente', },
+    { id: 'descripcion', label: 'Medicamento', },
+    { id: 'cantidad_etiquetas', label: 'Cantidad de etiquetas', },
   ];
 
   const navigate = useNavigate();

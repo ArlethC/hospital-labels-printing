@@ -64,7 +64,7 @@ const PantallaVistaPrevia = () => {
         try {
             if (state?.medicamentos && state?.datosEt1) {
                 const resultado = state.medicamentos.map(item => {
-                    const matchingPreparacion = state.datosEt1.datos.find(prep => prep.id === item.IdDetalleRecetaMedica);
+                    const matchingPreparacion = state.datosEt1.datos.find(prep => prep.id === item.id_detalle_receta);
                     return {
                         ...item,
                         ...matchingPreparacion
@@ -91,6 +91,7 @@ const PantallaVistaPrevia = () => {
             };
 
             await crearEtiquetas(body);
+
             try {
                 med1.forEach(obj1 => {
                     state.etiqueta1.etiqueta1.forEach(obj2 => {
@@ -129,13 +130,14 @@ const PantallaVistaPrevia = () => {
             try {
                 med2.forEach(obj1 => {
                     state.etiqueta2.etiqueta2.forEach(obj2 => {
-                        if (obj1.IdDetalleRecetaMedica === obj2.id
+                        if (obj1.id_detalle_receta === obj2.id
                         ) {
                             obj1.cantidad = obj2.value;
                         }
-                        obj1.Dosis = state.nuevasDosis[obj1.IdDetalleRecetaMedica] || obj1.Dosis;
+                        obj1.dosis = state.nuevasDosis[obj1.id_detalle_receta] || obj1.dosis;
                     });
                 });
+
                 const smallLabels = await generateDocSmallLabels(med2);
                 const small = URL.createObjectURL(smallLabels);
 
@@ -144,7 +146,7 @@ const PantallaVistaPrevia = () => {
                 console.log(error);
                 setNotification({
                     open: true,
-                    message: 'Error al generar el PDF: ' + error.message,
+                    message: 'Error al generar el PDF: ',
                     severity: 'error'
                 });
             }
@@ -186,7 +188,7 @@ const PantallaVistaPrevia = () => {
             }
             {med2?.length > 0 ? (
                 med2.map((med) => (
-                    <MedicalLabelPreview key={`med2-${med.IdDetalleRecetaMedica}`} formData={med} />
+                    <MedicalLabelPreview key={`med2-${med.id_detalle_receta}`} formData={med} />
                 )
                 )) : (null)
             }

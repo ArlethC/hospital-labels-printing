@@ -90,18 +90,18 @@ const ListaMedicamentos = () => {
 
     //Unir los datos almacenados en sessionStorage con los ingresados por el usuario en el formulario
     const mergedData = medicamentos.reduce((acc, medicamento) => {
-      const { IdDetalleRecetaMedica } = medicamento;
+      const { id_detalle_receta } = medicamento;
 
-      if (storedData[IdDetalleRecetaMedica]) {
-        acc[IdDetalleRecetaMedica] = {
-          ...storedData[IdDetalleRecetaMedica],
+      if (storedData[id_detalle_receta]) {
+        acc[id_detalle_receta] = {
+          ...storedData[id_detalle_receta],
         };
       }
 
-      if (formData[IdDetalleRecetaMedica]) {
-        acc[IdDetalleRecetaMedica] = {
-          ...acc[IdDetalleRecetaMedica],
-          ...formData[IdDetalleRecetaMedica],
+      if (formData[id_detalle_receta]) {
+        acc[id_detalle_receta] = {
+          ...acc[id_detalle_receta],
+          ...formData[id_detalle_receta],
         };
       }
       return acc;
@@ -117,13 +117,13 @@ const ListaMedicamentos = () => {
 
     //Validar que cada dato sea del tipo de dato correcto
     const invalidEntries = Object.entries(mergedData).filter(([_id, datos]) => {
-      const dosisPrep = Number(datos.dosisPrep);
+      const dosis_prep = Number(datos.dosis_prep);
       return (
         !datos.preparacion ||
-        !datos.dosisPrep ||
+        !datos.dosis_prep ||
         !datos.estabilidad.value ||
-        isNaN(dosisPrep) ||
-        dosisPrep <= 0
+        isNaN(dosis_prep) ||
+        dosis_prep <= 0
       );
     });
 
@@ -142,7 +142,7 @@ const ListaMedicamentos = () => {
       datos: Object.entries(mergedData).map(([id, datos]) => ({
         id: parseInt(id),
         preparacion: datos.preparacion,
-        dosisPrep: parseInt(datos.dosisPrep),
+        dosis_prep: parseInt(datos.dosis_prep),
         estabilidad: datos.estabilidad,
       })),
     };
@@ -168,17 +168,17 @@ const ListaMedicamentos = () => {
       {medicamentos?.length > 0 ? (
         <>
           {medicamentos.map((medicamento) => (
-            <Box key={medicamento.IdDetalleRecetaMedica} sx={{ width: '90%' }}>
+            <Box key={medicamento.id_detalle_receta} sx={{ width: '90%' }}>
               <MedicationForm
-                paciente={medicamento.Paciente}
-                expediente={medicamento.Expediente}
-                sala={medicamento.Sala}
+                paciente={medicamento.paciente}
+                expediente={medicamento.expediente}
+                sala={medicamento.sala}
                 medicamento={medicamento.medicamento}
-                dosis={medicamento.Dosis}
-                medico={medicamento.Medico}
-                medicamentoId={medicamento.IdDetalleRecetaMedica}
+                dosis={medicamento.dosis}
+                medico={medicamento.medico}
+                medicamentoId={medicamento.id_detalle_receta}
                 onChange={(datos) =>
-                  handleFormChange(medicamento.IdDetalleRecetaMedica, datos)
+                  handleFormChange(medicamento.id_detalle_receta, datos)
                 }
               />
               <Divider sx={{ my: 2 }} />

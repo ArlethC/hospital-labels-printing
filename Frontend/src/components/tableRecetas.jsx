@@ -27,7 +27,7 @@ const RecetasTable = ({ recetas, page, rowsPerPage, onPageChange, onRowsPerPageC
 
   // Función para manejar clic en fila
   const handleRowClick = (receta) => {
-    setSelectedreceta(selectedreceta?.Id === receta.Id ? null : receta);
+    setSelectedreceta(selectedreceta?.id === receta.id ? null : receta);
   };
 
   return (
@@ -65,7 +65,7 @@ const RecetasTable = ({ recetas, page, rowsPerPage, onPageChange, onRowsPerPageC
             ) :
               recetas?.datos?.length > 0 ? (
                 recetas.datos.map((receta) => (
-                  <React.Fragment key={receta.Id}>
+                  <React.Fragment key={receta.id}>
                     <TableRow className='compact-table-row'
                       hover
                       onClick={() => handleRowClick(receta)}
@@ -76,22 +76,22 @@ const RecetasTable = ({ recetas, page, rowsPerPage, onPageChange, onRowsPerPageC
                           : 'inherit'
                       }}
                     >
-                      <TableCell>{receta.Id}</TableCell>
-                      <TableCell>{receta.Expediente}</TableCell>
-                      <TableCell>{receta.Paciente}</TableCell>
-                      <TableCell>{receta.Estado}</TableCell>
-                      <TableCell>{receta.Medico}</TableCell>
-                      <TableCell>{receta.FechaReceta}</TableCell>
-                      <TableCell>{receta.Hora}</TableCell>
-                      <TableCell>{receta.FechaAtendido}</TableCell>
-                      <TableCell>{receta.UGC}</TableCell>
-                      <TableCell>{receta.UsuarioAtendido}</TableCell>
-                      <TableCell>{receta.UsuarioAprueba}</TableCell>
-                      <TableCell>{receta.Modulo}</TableCell>
+                      <TableCell>{receta.id}</TableCell>
+                      <TableCell>{receta.expediente}</TableCell>
+                      <TableCell>{receta.paciente}</TableCell>
+                      <TableCell>{receta.estado}</TableCell>
+                      <TableCell>{receta.medico}</TableCell>
+                      <TableCell>{receta.fecha_receta}</TableCell>
+                      <TableCell>{receta.hora}</TableCell>
+                      <TableCell>{receta.fecha_atendido}</TableCell>
+                      <TableCell>{receta.ugc}</TableCell>
+                      <TableCell>{receta.usuario_atiende}</TableCell>
+                      <TableCell>{receta.usuario_aprueba}</TableCell>
+                      <TableCell>{receta.modulo}</TableCell>
                     </TableRow>
 
                     {/* Fila expandida con detalles de recetas */}
-                    {selectedreceta?.Id === receta.Id && (
+                    {selectedreceta?.id === receta.id && (
                       <TableRow>
                         <TableCell colSpan={12}
                           sx={{
@@ -104,7 +104,7 @@ const RecetasTable = ({ recetas, page, rowsPerPage, onPageChange, onRowsPerPageC
                             }
                           }}
                         >
-                          <TablaMedicamentos idReceta={receta.Id} />
+                          <TablaMedicamentos idReceta={receta.id} />
                         </TableCell>
                       </TableRow>
                     )}

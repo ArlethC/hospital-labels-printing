@@ -12,13 +12,13 @@ import { bd }  from '../config/ConexionBD.js';
 class ModeloBitacora {
     constructor() {
         this.schema = Joi.object({
-            usuarioCreacion: Joi.string().max(20).pattern(/^\w+$/).empty(' '),
+            usuario_creacion: Joi.string().max(20).pattern(/^\w+$/).empty(' '),
             equipo: Joi.string().max(80).pattern(/^(\d{1,3}(\.|$)){1,4}$/).empty(' '),
-            fechaCreacion: Joi.date().iso().custom((value) => {
+            fecha_creacion: Joi.date().iso().custom((value) => {
                 const fechaSinHora = new Date(value).toISOString().split('T')[0];
                 return fechaSinHora;
             }),
-            idReceta: Joi.number().integer().positive(),
+            id_receta: Joi.number().integer().positive(),
         })
     }
 
@@ -27,14 +27,12 @@ class ModeloBitacora {
             const parametros = [limite, offset];
 
             let query = `SELECT 
-    id_historial_etiqueta AS Id, 
-    usuario_creacion, 
-    ip_equipo_creacion, 
-    TO_CHAR(fecha_creacion, 'd/M/yyyy HH:mm') AS fechaCreacion, 
+    id_historial_etiqueta AS id, usuario_creacion, ip_equipo_creacion equipo, 
+    TO_CHAR(fecha_creacion, 'dd/mm/yyyy HH24:MI') AS fecha_creacion, 
     CONCAT('Cantidad de etiquetas impresas:', cant_etiquetas, ', tipo de etiqueta: ',
         (CASE WHEN tipo_etiqueta = 'I' THEN 'mezcla intravenosa' ELSE 'normal' END), 
         ', Medicamento:', det.medicamento_descripcion, ', Receta:', det.id_receta) AS descripcion,
-    COUNT(*) OVER () AS TotalRows
+    COUNT(*) OVER () AS totalrows
 FROM historial_etiquetas_elaboradas et 
 INNER JOIN detalle_receta_medica det ON et.id_detalle_receta = det.id_detalle_receta`;
 
@@ -54,10 +52,10 @@ OFFSET $2;`;
             let totalFilas = 0;
 
             if (resultado.rows.length > 0) {
-                totalFilas = resultado.rows[0].TotalRows;
+                totalFilas = resultado.rows[0].totalrows;
 
                 resultado.rows.forEach(item => {
-                    delete item['TotalRows'];
+                    delete item['totalrows'];
                 });
             }
 
@@ -81,8 +79,8 @@ OFFSET $2;`;
 
         Object.keys(datos).forEach(clave => {
 
-            if (clave === 'usuarioCreacion') {
-                query += ` AND ( usuario_creacion LIKE $${indice})`;
+            if (clave === 'usuario_creacion') {
+                query += ` AND ( usuario_creacion ILIKE $${indice})`;
                 parametros.push(`%${datos[clave]}%`);
                 indice++;
 
@@ -91,13 +89,13 @@ OFFSET $2;`;
                 parametros.push(`%${datos[clave]}%`);
                 indice++;
 
-            } else if (clave == 'fechaCreacion') {
-                query += ` AND fecha_creacion::DATE LIKE $${indice})`;
+            } else if (clave == 'fecha_creacion') {
+                query += ` AND (fecha_creacion::DATE = $${indice})`;
                 parametros.push(`%${datos[clave]}%`);
                 indice++;
 
-            } else if (clave == 'idReceta'){
-                query += ` AND (det.id_receta = $${clave})`;
+            } else if (clave == 'id_receta'){
+                query += ` AND (det.id_receta = $${indice})`;
                 parametros.push(datos[clave]);
                 indice++;
             }

@@ -74,17 +74,17 @@ const ReportesEtiquetas = () => {
    * Llama a la función `traerReporte1` de los servicios que se conectan a la api.
   */
   const handleRoomSelection = async (room) => {
-    if (typeof room.IdArea !== 'number') {
+    if (typeof room.id_sala !== 'number') {
       return;
     }
 
     try {
-      const response = await traerReporte1(room.IdArea);
+      const response = await traerReporte1(room.id_sala);
 
       if (response.status === 204) {
         setNotification({
           open: true,
-          message: `No existen datos para generar el reporte en la sala ${room.Nombre}`,
+          message: `No existen datos para generar el reporte en la sala ${room.nombre_sala}`,
           severity: 'info'
         });
       } else {
@@ -174,7 +174,7 @@ const ReportesEtiquetas = () => {
             </ListItem>
           ) : (
             salas.map((area) => (
-              <React.Fragment key={area.IdArea}>
+              <React.Fragment key={area.id_sala}>
                 <ListItem
                   onClick={() => handleRoomSelection(area)}
                   sx={{
@@ -183,7 +183,7 @@ const ReportesEtiquetas = () => {
                     mb: 1,
                   }}
                 >
-                  <ListItemText primary={area.Nombre} />
+                  <ListItemText primary={area.nombre_sala} />
                 </ListItem>
 
               </React.Fragment>

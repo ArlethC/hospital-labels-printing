@@ -12,15 +12,15 @@ import { bd }  from '../config/ConexionBD.js';
 class ModeloEtiqLab {
     constructor() {
         this.schema = Joi.object({
-            ordenServicio: Joi.string().pattern(/^[Pp]\d+$/).empty(' '),
-            CodExpediente: Joi.string().max(20).pattern(/^[0-9]+$/).empty(''),
-            NombrePaciente: Joi.string().pattern(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/).empty(''),
-            fechaCita: Joi.date().iso().custom((value) => {
+            orden_servicio: Joi.string().pattern(/^[Pp]\d+$/).empty(' '),
+            cod_expediente: Joi.string().max(20).pattern(/^[0-9]+$/).empty(''),
+            nombre_paciente: Joi.string().pattern(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/).empty(''),
+            fecha_cita: Joi.date().iso().custom((value) => {
                 const fechaSinHora = new Date(value).toISOString().split('T')[0];
                 return fechaSinHora;
             }),
-            DoctorIngresa: Joi.string().max(80).pattern(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/).empty(' '),
-            UGC: Joi.number().integer().positive(),
+            doctor_ingresa: Joi.string().max(80).pattern(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/).empty(' '),
+            ugc: Joi.number().integer().positive(),
         })
     }
 
@@ -28,11 +28,11 @@ class ModeloEtiqLab {
         try {
             const parametros = [offset, limite ];
 
-            let query = `SELECT ordenServicio, CodExpediente, NombrePaciente, fechaCita, DoctorIngresa, UGC, TotalRegistros
+            let query = `SELECT orden_servicio, cod_expediente, nombre_paciente, fecha_cita, doctor_ingresa, ugc, total_registros
 FROM (
     SELECT 
-        APH.id_admision AS ordenServicio, C.id_paciente AS CodExpediente, C.nombre_paciente AS NombrePaciente, 
-		APH.fecha_ingreso AS fechaCita, CM.nombre_medico AS DoctorIngresa, CatalogoUGC.valor_catalogo AS UGC, COUNT(*) OVER () AS TotalRegistros,
+        APH.id_admision AS orden_servicio, C.id_paciente AS cod_expediente, C.nombre_paciente AS nombre_paciente, 
+		APH.fecha_ingreso AS fecha_cita, CM.nombre_medico AS doctor_ingresa, CatalogoUGC.valor_catalogo AS ugc, COUNT(*) OVER () AS total_registros,
         ROW_NUMBER() OVER (ORDER BY CatalogoUGC.valor_catalogo) AS RowNum
 FROM            orden_hospitalizacion AS OH INNER JOIN
                 pacientes AS C ON C.id_paciente = OH.id_paciente INNER JOIN
@@ -57,14 +57,14 @@ WHERE RowNum BETWEEN $1 + 1 AND $1 + $2`
             let totalFilas = 0;
 
             if (resultado.rows.length > 0) {
-                totalFilas = resultado.rows[0].TotalRegistros;
+                totalFilas = resultado.rows[0].total_registros;
 
                 resultado.rows.forEach(item => {
                     //Modificar la fecha para que tenga el formato DD/MM/yyyy
-                    const [year1, month1, day1] = item.fechaCita.toISOString().slice(0, 10).split('-');
-                    item.fechaCita = `${day1}/${month1}/${year1}`;
+                    const [year1, month1, day1] = item.fecha_cita.toISOString().slice(0, 10).split('-');
+                    item.fecha_cita = `${day1}/${month1}/${year1}`;
 
-                    delete item['TotalRegistros'];
+                    delete item['total_registros'];
                 });
             }
 
@@ -77,12 +77,12 @@ WHERE RowNum BETWEEN $1 + 1 AND $1 + $2`
         }
     }
 
-    async obtenerDatosPaciente(idOrdenServicio) {
+    async obtenerDatosPaciente(idorden_servicio) {
         try {
-            const parametros = [idOrdenServicio ];
+            const parametros = [idorden_servicio ];
 
-            const query = `SELECT APH.id_admision ordenServicio, c.id_paciente CodExpediente, c.nombre_paciente NombrePaciente, aph.fecha_ingreso FechaIngreso, 
-EXTRACT(YEAR FROM AGE(fecha_nacimiento)) AS Edad, CatalogoUGC.valor_catalogo AS UGC
+            const query = `SELECT APH.id_admision orden_servicio, c.id_paciente cod_expediente, c.nombre_paciente, aph.fecha_ingreso, 
+EXTRACT(YEAR FROM AGE(fecha_nacimiento)) AS edad, CatalogoUGC.valor_catalogo AS ugc
 FROM orden_hospitalizacion OH INNER JOIN
 pacientes C ON C.id_paciente = OH.id_paciente INNER JOIN 
 admisiones_paciente_hospitalizado APH ON APH.id_orden = OH.id_orden INNER JOIN
@@ -106,36 +106,36 @@ WHERE OH.orden_atendida = '0'::bit AND OH.orden_admitida = '1'::bit AND APH.id_a
     crearQueryFiltros(datos) {
         const parametros = [];
         let query = '';
-        const indice = 2;
+        let indice = 3;
 
         Object.keys(datos).forEach(clave => {
 
-            if (clave === 'ordenServicio') {
+            if (clave === 'orden_servicio') {
                 query += ` AND ( APH.id_admision LIKE $${indice})`;
-                parametros.push(`%${datos[clave]}%`);
+                parametros.push(`%${datos[clave]}%`); 
                 indice++;
 
-            } else if (clave === 'CodExpediente') {
+            } else if (clave === 'cod_expediente') {
                 query += ` AND ( C.id_paciente LIKE $${indice})`;
                 parametros.push(`%${datos[clave]}%`);
                 indice++;
 
-            } else if (clave === 'NombrePaciente') {
-                query += ` AND ( C.nombre_paciente LIKE $${indice})`;
+            } else if (clave === 'nombre_paciente') {
+                query += ` AND ( C.nombre_paciente ILIKE $${indice})`;
                 parametros.push( `%${datos[clave]}%`);
                 indice++;
 
-            } else if (clave == 'fechaCita') {
-                query += ` AND ( APH.fecha_ingreso::Date LIKE $${indice})`;
+            } else if (clave == 'fecha_cita') {
+                query += ` AND ( APH.fecha_ingreso::Date = $${indice})`;
                 parametros.push(`%${datos[clave]}%`);
                 indice++;
 
-            } else if (clave === 'DoctorIngresa') {
-                query += ` AND ( CM.nombre_medico LIKE $${indice})`;
+            } else if (clave === 'doctor_ingresa') {
+                query += ` AND ( CM.nombre_medico ILIKE $${indice})`;
                 parametros.push(`%${datos[clave]}%`);
                 indice++;
 
-            } else if (clave == 'UGC') {
+            } else if (clave == 'ugc') {
                 query += ` AND (CatalogoUGC.id_valor_catalogo = $${indice})`;
                 parametros.push(datos[clave]);
                 indice++;

@@ -50,8 +50,8 @@ const GenericFilterBox = ({
         const permissionEnabledFromStorage = JSON.parse(sessionStorage.getItem('more')) || false;
         return {
             ...initialFilters,
-            fechaInicio: '',
-            fechaFin: '',
+            fecha_inicio: '',
+            fecha_fin: '',
             permissionEnabled: permissionEnabledFromStorage,
         };
     });
@@ -62,7 +62,7 @@ const GenericFilterBox = ({
 
         setFilters((prevFilters) => {
             const updatedFilters = { ...prevFilters, [name]: newValue };
-            
+
             // Ejecutar búsqueda inmediatamente para ciertos tipos de filtros
             if (type === 'checkbox' || type === "select") {
                 onSearch(updatedFilters);
@@ -85,7 +85,7 @@ const GenericFilterBox = ({
             const updatedFilters = { ...prevFilters, [name]: value };
 
             // Evitar ejecutar búsqueda para rangos de fecha
-            if (name !== 'fechaInicio' && name !== 'fechaFin') {
+            if (name !== 'fecha_inicio' && name !== 'fecha_fin') {
                 onSearch(updatedFilters);
             }
 
@@ -100,8 +100,8 @@ const GenericFilterBox = ({
     const handleClear = () => {
         onClear();
         setFilters({
-            fechaInicio: '',
-            fechaFin: '',
+            fecha_inicio: '',
+            fecha_fin: '',
             permissionEnabled: false,
         })
     };
@@ -113,178 +113,167 @@ const GenericFilterBox = ({
                 width: '100%',
                 margin: '0 auto'
             }}>
-            {dateRangeFilter && (
-                <Box display="flex" flexWrap="wrap" alignItems="center"  >
-                    <Box ml={'1rem'} mb={'0.5rem'}>
-                        <TextField
-                            name="fechaInicio"
-                            type="date"
-                            label="Fecha Inicio"
-                            value={filters.fechaInicio || ""}
-                            onChange={handleFilterChange}
-                            slotProps={{
-                                inputLabel: { shrink: true }
-                            }}
-                            variant="outlined"
-                            size="small"
-                        />
-                    </Box>
-                    <Box ml={'1rem'} mb={'0.5rem'}>
-                        <TextField
-                            name="fechaFin"
-                            type="date"
-                            label="Fecha Fin"
-                            value={filters.fechaFin || ""}
-                            onChange={handleFilterChange}
-                            slotProps={{
-                                inputLabel: { shrink: true }
-                            }}
-                            variant="outlined"
-                            size="small"
-                        />
-                    </Box>
-
-                    {permissionCheckbox && userHasPermission && (
-                        <Box ml={'1rem'} mb={'0.5rem'} alignItems="right">
-                            <FormControlLabel
-                                label="Recetas de más de 6 días"
-                                control={
-                                    <Checkbox
-                                        name="permissionEnabled"
-                                        checked={filters.permissionEnabled}
-                                        onChange={handleFilterChange}
-                                    />
-                                }
-
+            <Box display="flex" flexWrap="wrap" alignItems="center" justifyContent="space-around">
+                {dateRangeFilter && (
+                    <Box display="flex" flexWrap="wrap" alignItems="center"  >
+                        <Box ml={'1rem'} mb={'0.5rem'}>
+                            <TextField
+                                name="fecha_inicio"
+                                type="date"
+                                label="Fecha Inicio"
+                                value={filters.fecha_inicio || ""}
+                                onChange={handleFilterChange}
+                                slotProps={{
+                                    inputLabel: { shrink: true }
+                                }}
+                                variant="outlined"
+                                size="small"
+                                sx={{
+                                    "& input::-webkit-calendar-picker-indicator": {
+                                        filter: "invert(1)",
+                                        cursor: "pointer",
+                                    },
+                                }}
                             />
                         </Box>
-                    )}
-                </Box>
-            )}
+                        <Box ml={'1rem'} mb={'0.5rem'}>
+                            <TextField
+                                name="fecha_fin"
+                                type="date"
+                                label="Fecha Fin"
+                                value={filters.fecha_fin || ""}
+                                onChange={handleFilterChange}
+                                slotProps={{
+                                    inputLabel: { shrink: true }
+                                }}
+                                variant="outlined"
+                                size="small"
+                                sx={{
+                                    "& input::-webkit-calendar-picker-indicator": {
+                                        filter: "invert(1)",
+                                        cursor: "pointer",
+                                    },
+                                }}
+                            />
+                        </Box>
 
-            <Box
-                sx={{
-                    overflowY: 'hidden',
-                    pb: '0.5rem',
-                    '&::-webkit-scrollbar': {
-                        height: '0.5rem'
-                    },
-                    '&::-webkit-scrollbar-track': {
-                        background: '#f1f1f1',
-                        borderRadius: '0.25rem'
-                    },
-                    '&::-webkit-scrollbar-thumb': {
-                        background: '#888',
-                        borderRadius: '0.25rem',
-                        '&:hover': {
-                            background: '#555'
-                        }
-                    }
-                }}
-            >
-                <Box
-                    sx={{
-                        display: 'inline-flex',
-                        gap: 1,
-                        alignItems: 'flex-end', 
-                        px: 1,
-                        pt: 1 
-                    }}
-                >
-                    {filtersConfig?.length > 0 ? (
-                        filtersConfig.map((filter) => {
-                            if (filter.type === 'text' || filter.type === 'number') {
-                                return (
-                                    <Box key={filter.name} >
-                                        <TextField
-                                            name={filter.name}
-                                            value={filters[filter.name] || ""}
+                        {permissionCheckbox && userHasPermission && (
+                            <Box ml={'1rem'} mb={'0.5rem'} alignItems="right">
+                                <FormControlLabel
+                                    label="Recetas de más de 6 días"
+                                    control={
+                                        <Checkbox
+                                            name="permissionEnabled"
+                                            checked={filters.permissionEnabled}
                                             onChange={handleFilterChange}
-                                            onKeyDown={handleKeyDown}
-                                            label={filter.label}
-                                            type={filter.type}
-                                            variant="outlined"
-                                            size="small"
-                                            sx={{
-                                                '& .MuiOutlinedInput-root': {
-                                                    height: '32px',
-                                                },
-                                                // width: 'auto',
-                                                minWidth: '120px',
-                                                maxWidth: '200px',
-                                                '& .MuiInputLabel-root': {
-                                                    top: '-7px', 
-                                                    '&.Mui-focused, &.MuiFormLabel-filled': {
-                                                        top: '0px'
-                                                    }
-                                                },
-                                            }}
                                         />
-                                    </Box>
-                                );
-                            } else if (filter.type === 'select') {
-                                return (
-                                    <Box key={filter.name}>
-                                        <Select
-                                            name={filter.name}
-                                            value={filters[filter.name] || ""}
-                                            onChange={(event) => handleFilterChange({ target: { ...event.target, type: "select" } })}
-                                            variant="outlined"
-                                            displayEmpty
-                                            size="small"
-                                            sx={{
+                                    }
+
+                                />
+                            </Box>
+                        )}
+                    </Box>
+                )}
+
+                {filtersConfig?.length > 0 ? (
+                    filtersConfig.map((filter) => {
+                        if (filter.type === 'text' || filter.type === 'number') {
+                            return (
+                                <Box key={filter.name} sx={{ mb: { xs: 0.8, sm: 0 } }}>
+                                    <TextField
+                                        name={filter.name}
+                                        value={filters[filter.name] || ""}
+                                        onChange={handleFilterChange}
+                                        onKeyDown={handleKeyDown}
+                                        label={filter.label}
+                                        type={filter.type}
+                                        variant="outlined"
+                                        size="small"
+                                        sx={{
+                                            '& .MuiOutlinedInput-root': {
                                                 height: '32px',
-                                                maxWidth: '200px'
-                                            }}
-                                            onOpen={onOpen}
-                                        >
-                                            <MenuItem value="">{filter.placeholder}</MenuItem>
-                                            {filter.options.map((option) => (
-                                                <MenuItem key={option.value} value={option.value}>
-                                                    {option.label}
-                                                </MenuItem>
-                                            ))}
-                                        </Select>
-                                    </Box>
-                                );
-                            } else if (filter.type === 'date') {
-                                return (
-                                    <Box key={filter.name}>
-                                        <TextField
-                                            name={filter.name}
-                                            type="date"
-                                            value={filters[filter.name] || ""}
-                                            onChange={handleDateChange}
-                                            label={filter.label}
-                                            slotProps={{
-                                                inputLabel: { shrink: true }
-                                            }}
-                                            variant="outlined"
-                                            size="small"
-                                            sx={{
-                                                '& .MuiOutlinedInput-root': {
-                                                    height: '32px',
-                                                },
-                                                minWidth: '120px',
-                                                maxWidth: '150px',
-                                                '& .MuiInputLabel-root': {
-                                                    top: '-7px',
-                                                    '&.MuiInputLabel-shrink': {
-                                                        top: '0px'
-                                                    }
+                                            },
+                                            // width: 'auto',
+                                            minWidth: '120px',
+                                            maxWidth: '200px',
+                                            '& .MuiInputLabel-root': {
+                                                top: '-7px',
+                                                '&.Mui-focused, &.MuiFormLabel-filled': {
+                                                    top: '0px'
                                                 }
-                                            }}
-                                        />
-                                    </Box>
-                                );
-                            } 
-                            return null;
-                        })
-                    ) : (
-                        <Typography variant="body2">Cargando datos...</Typography>
-                    )}
-                </Box>
+                                            },
+                                        }}
+                                    />
+                                </Box>
+                            );
+                        } else if (filter.type === 'select') {
+                            return (
+                                <Box key={filter.name} sx={{ mb: { xs: 0.8, sm: 0 } }}>
+                                    <Select
+                                        name={filter.name}
+                                        value={filters[filter.name] || ""}
+                                        onChange={(event) => handleFilterChange({ target: { ...event.target, type: "select" } })}
+                                        variant="outlined"
+                                        displayEmpty
+                                        size="small"
+                                        sx={{
+                                            height: '32px',
+                                            maxWidth: '200px'
+                                        }}
+                                        onOpen={onOpen}
+                                    >
+                                        <MenuItem value="">{filter.placeholder}</MenuItem>
+                                        {filter.options.map((option) => (
+                                            <MenuItem key={option.value} value={option.value}>
+                                                {option.label}
+                                            </MenuItem>
+                                        ))}
+                                    </Select>
+                                </Box>
+                            );
+                        } else if (filter.type === 'date') {
+                            return (
+                                <Box key={filter.name} sx={{ mb: { xs: 0.8, sm: 0 } }}>
+                                    <TextField
+                                        name={filter.name}
+                                        type="date"
+                                        value={filters[filter.name] || ""}
+                                        onChange={handleDateChange}
+                                        label={filter.label}
+                                        slotProps={{
+                                            inputLabel: { shrink: true }
+                                        }}
+                                        variant="outlined"
+                                        size="small"
+                                        sx={{
+                                            '& .MuiOutlinedInput-root': {
+                                                height: '32px',
+                                            },
+                                            minWidth: '120px',
+                                            maxWidth: '150px',
+                                            '& .MuiInputLabel-root': {
+                                                top: '-7px',
+                                                '&.MuiInputLabel-shrink': {
+                                                    top: '0px'
+                                                }
+                                            },
+                                            "& input::-webkit-calendar-picker-indicator": {
+                                                filter: "invert(1)",
+                                                cursor: "pointer",
+                                            },
+                                        }}
+                                    />
+                                </Box>
+                            );
+                        }
+                        return null;
+                    })
+                ) : (
+                    <Typography variant="body2">Cargando datos...</Typography>
+                )}
+
             </Box>
+
 
             {(filtersConfig.length > 0 || dateRangeFilter || (permissionCheckbox && userHasPermission)) && (
                 <Box sx={{

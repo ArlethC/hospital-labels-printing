@@ -44,10 +44,10 @@ const Historial = () => {
     const [loading, setLoading] = useState(true);
 
     const filtrosBox = [
-        { name: 'usuarioCreacion', type: 'text', label: 'Usuario' },
+        { name: 'usuario_creacion', type: 'text', label: 'Usuario' },
         { name: 'equipo', type: 'text', label: 'Equipo' },
-        { name: 'fechaCreacion', type: 'date', label: 'Fecha' },
-        { name: 'idReceta', type: 'number', label: 'Número de receta' },
+        { name: 'fecha_creacion', type: 'date', label: 'Fecha' },
+        { name: 'id_receta', type: 'number', label: 'Número de receta' },
     ];
 
     /**
@@ -66,7 +66,6 @@ const Historial = () => {
             }
 
             setBitacora(respuesta.data);
-            console.log('llamada historial')
         } catch (error) {
             if (import.meta.env.DEV) {
                 console.error(error);
@@ -115,9 +114,9 @@ const Historial = () => {
     };
 
     const bitacoraColums = [
-        { id: 'usuarioCreacion', label: 'Usuario', },
+        { id: 'usuario_creacion', label: 'Usuario', },
         { id: 'equipo', label: 'Equipo', },
-        { id: 'fechaCreacion', label: 'Fecha', },
+        { id: 'fecha_creacion', label: 'Fecha', },
         { id: 'descripcion', label: 'Descripción', },
     ];
 

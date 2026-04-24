@@ -84,7 +84,7 @@ export async function etiquetaPaciente(req, res, next) {
             return res.status(204).json({ message: MENSAJES.SIN_DATOS });
         };
 
-        const codBarras = await generateBarcode(datosPaciente.CodExpediente);
+        const codBarras = await generateBarcode(datosPaciente.cod_expediente);
 
         res.setHeader('Content-Type', 'application/pdf');
         res.setHeader('Content-Disposition', 'inline; filename=ticketPaciente.pdf');
@@ -98,23 +98,23 @@ export async function etiquetaPaciente(req, res, next) {
         doc.setFont("Helvetica");
 
         doc.setFontSize(6);
-        doc.text('Hospital María', 0.7, 2);
+        doc.text('Hospital Rios', 0.7, 2);
 
-        doc.text(`${datosPaciente.FechaIngreso.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}`, 33, 2);
-        doc.text(`${datosPaciente.NombrePaciente}`, 0.7, 4.4);
+        doc.text(`${datosPaciente.fecha_ingreso.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}`, 33, 2);
+        doc.text(`${datosPaciente.nombre_paciente}`, 0.7, 4.4);
 
-        doc.text(`${datosPaciente.ordenServicio}`, 0.7, 6.6);
+        doc.text(`${datosPaciente.orden_servicio}`, 0.7, 6.6);
 
 
-        if (datosPaciente.Edad < 1 ) {
-            const edad = Math.floor(datosPaciente.Edad * 12);
+        if (datosPaciente.edad < 1 ) {
+            const edad = Math.floor(datosPaciente.edad * 12);
             doc.text(`${edad} meses`, 39, 24);
         }else{
-            const edad = Math.trunc(datosPaciente.Edad);
+            const edad = Math.trunc(datosPaciente.edad);
             doc.text(`${edad} años`, 39, 24);
         };
 
-        doc.text(`${datosPaciente.UGC}`, 0.7, 24);
+        doc.text(`${datosPaciente.ugc}`, 0.7, 24);
 
         doc.addImage(codBarras, "SGV", 5, 8, 40, 13);
 

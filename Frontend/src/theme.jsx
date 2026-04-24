@@ -11,16 +11,20 @@ import { createTheme } from '@mui/material/styles';
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#6200ea', 
-      light: '#6d31b2', 
-      dark: '#0a00b6',  
-      contrastText: '#ffffff', 
+      main: '#00a896',
+      light: '#03dac6',
+      dark: '#007f73',
+      contrastText: '#000000',
     },
     secondary: {
-      main: '#03dac6',
-      light: '#66fff9',
-      dark: '#00a896',
-      contrastText: '#000000',
+      main: '#6200ea',
+      light: '#6d31b2',
+      dark: '#0a00b6',
+      contrastText: '#ffffff',
+    },
+    background: {
+      default: '#f5f5f5',
+      paper: '#F7F7F7',
     },
   },
 });

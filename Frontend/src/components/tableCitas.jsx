@@ -19,15 +19,15 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 });
 
 const citaMedColumns = [
-    { id: 'FechaCita', label: 'Fecha', },
-    { id: 'Especialidad', label: 'Especialidad', },
-    { id: 'Medico', label: 'Médico', }
+    { id: 'fecha_cita', label: 'Fecha', },
+    { id: 'especialidad', label: 'Especialidad', },
+    { id: 'medico', label: 'Médico', }
 ];
 
 const citaQuiColumns = [
-    { id: 'FechaCita', label: 'Fecha', },
-    { id: 'UGC', label: 'Unidad de gestión clinica', },
-    { id: 'Medico', label: 'Médico', }
+    { id: 'fecha_cita', label: 'Fecha', },
+    { id: 'ugc', label: 'Unidad de gestión clinica', },
+    { id: 'medico', label: 'Médico', }
 ];
 
 /**

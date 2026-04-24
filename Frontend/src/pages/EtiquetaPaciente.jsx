@@ -66,22 +66,20 @@ const PacientesTable = () => {
   }, []);
 
   const createFilters = (ugcsList) => [
-    { name: 'ordenServicio', type: 'text', label: 'Número de pedido' },
-    { name: 'CodExpediente', type: 'text', label: 'Expediente' },
-    { name: 'NombrePaciente', type: 'text', label: 'Paciente' },
-    { name: 'fechaCita', type: 'date', label: 'Fecha de ingreso' },
-    { name: 'DoctorIngresa', type: 'text', label: 'Doctor ingresa' },
+    { name: 'orden_servicio', type: 'text', label: 'Número de pedido' },
+    { name: 'cod_expediente', type: 'text', label: 'Expediente' },
+    { name: 'nombre_paciente', type: 'text', label: 'Paciente' },
+    { name: 'fecha_cita', type: 'date', label: 'Fecha de ingreso' },
+    { name: 'doctor_ingresa', type: 'text', label: 'Doctor ingresa' },
     {
-      name: 'UGC',
+      name: 'ugc',
       type: 'select',
       label: 'UGC',
       placeholder: 'Todas las UGC',
-      options: ugcsList.length === 0
-        ? [{ value: '', label: 'No se encontraron datos' }]
-        : ugcsList.map((ugc) => ({
-          value: ugc.codigo,
-          label: ugc.Valor,
-        })),
+      options: ugcsList.map((ugc) => ({
+                    value: ugc.codigo,
+                    label: ugc.valor,
+                })),
     },
 
   ];
@@ -156,14 +154,14 @@ const PacientesTable = () => {
    * Llama a la función `traerTicket` de los servicios que se conectan a la api.
   */
   const handleRowClick = async (paciente) => {
-    setSelectPaciente(selectPaciente?.ordenServicio === paciente.ordenServicio ? null : paciente);
+    setSelectPaciente(selectPaciente?.orden_servicio === paciente.orden_servicio ? null : paciente);
 
-    if (!paciente.ordenServicio) {
+    if (!paciente.orden_servicio) {
       return;
     }
 
     try {
-      const response = await traerTicket(paciente.ordenServicio);
+      const response = await traerTicket(paciente.orden_servicio);
 
       if (response.status === 204) {
         setNotification({
@@ -189,12 +187,12 @@ const PacientesTable = () => {
   };
 
   const pacientesColums = [
-    { id: 'ordenServicio', label: 'Número de pedido', },
-    { id: 'CodExpediente', label: 'Expendiente', },
-    { id: 'NombrePaciente', label: 'Paciente', },
-    { id: 'fechaCita', label: 'Fecha de ingreso', },
-    { id: 'DoctorIngresa', label: 'Doctor ingresa', },
-    { id: 'UGC', label: 'Unidad de gestión clínica', },
+    { id: 'orden_servicio', label: 'Número de pedido', },
+    { id: 'cod_expediente', label: 'Expendiente', },
+    { id: 'nombre_paciente', label: 'Paciente', },
+    { id: 'fecha_cita', label: 'Fecha de ingreso', },
+    { id: 'doctor_ingresa', label: 'Doctor ingresa', },
+    { id: 'ugc', label: 'Unidad de gestión clínica', },
   ];
 
   return (

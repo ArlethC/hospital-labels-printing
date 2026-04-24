@@ -6,6 +6,7 @@
 */
 
 import { modeloReceta } from '../Models/RecetasModelo.js';
+import { modeloCita } from '../Models/CitasModelo.js';
 import { MENSAJES } from "../config/constantes.js";
 
 export async function listaRecetas(req, res, next) {
@@ -72,7 +73,7 @@ export async function citasPaciente(req, res, next) {
         if (!idReceta || !/^[0-9]+$/.test(idReceta)) {
             return res.status(400).json({ message: MENSAJES.ERROR_CAD_NUMERO });
         }
-        const citas = await modeloReceta.citasPaciente(idReceta);
+        const citas = await modeloCita.citasPaciente(idReceta);
 
         if (citas.error) {
             return res.status(400).json({ message: citas.error });

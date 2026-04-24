@@ -8,8 +8,7 @@
 
 import { jsPDF } from "jspdf";
 
-import logo1 from '../assets/Logo1.png';
-import logo2 from '../assets/Logo2.jpeg';
+import logo1 from '../assets/logo1.png';
 
 
 /**
@@ -36,7 +35,6 @@ export async function generateDocLargeLabels(labelConfig) {
     let xPosition = config.margin;
 
     const logo1Base64 = await loadImageAsBase64(logo1);
-    const logo2Base64 = await loadImageAsBase64(logo2);
 
     labelConfig.forEach(label => {
         for (let i = 0; i < (label.cantidad || 1); i++) {
@@ -51,7 +49,7 @@ export async function generateDocLargeLabels(labelConfig) {
                 xPosition = config.margin;
             }
 
-            generateLargeLabel(doc, label, xPosition, yPosition, config, logo2Base64, logo1Base64);
+            generateLargeLabel(doc, label, xPosition, yPosition, config, logo1Base64);
 
             xPosition += config.largeLabelWidth + config.margin;
         }
@@ -80,6 +78,7 @@ export async function generateDocSmallLabels(labelConfig) {
     doc.setFont("Helvetica");
 
     labelConfig.forEach((label, index) => {
+
         for (let i = 0; i < (label.cantidad || 1); i++) {
 
             //Para generar el pdf de las etiquetas para la impresora de etiquetas
@@ -99,20 +98,19 @@ export async function generateDocSmallLabels(labelConfig) {
 */
 function generateSmallLabel(doc, data, x, y, config) {
     const textWidth = config.width - 0.4;
-    const fontSize = calculateFontSize(doc, `Px: ${data.Paciente}`, textWidth, 9);
-
+    const fontSize = calculateFontSize(doc, `Px: ${data.paciente}`, textWidth, 9);
 
     doc.setFontSize(fontSize);
-    const pacienteHeight = drawDynamicText(doc, `Px: `, formatearNombre(data.Paciente), x + 0.15, y + 0.2, textWidth, fontSize);
+    const pacienteHeight = drawDynamicText(doc, `Px: `, formatearNombre(data.paciente), x + 0.15, y + 0.2, textWidth, fontSize);
 
     const ExpedienteY = y + 0.2 + pacienteHeight + 0.05;
-    const ExpedienteHeight = drawDynamicText(doc, `Ex: `, data.Expediente, x + 0.15, ExpedienteY, textWidth, fontSize);
+    const ExpedienteHeight = drawDynamicText(doc, `Ex: `, data.expediente, x + 0.15, ExpedienteY, textWidth, fontSize);
  
     const medY = ExpedienteY + ExpedienteHeight + 0.05;
-    const medicamentoHeight = drawDynamicText(doc, 'Mx: ', data.Descripcion, x + 0.15, medY, textWidth, fontSize);
+    const medicamentoHeight = drawDynamicText(doc, 'Mx: ', data.descripcion, x + 0.15, medY, textWidth, fontSize);
 
     const dosisY = medY + medicamentoHeight + 0.05;
-    drawDynamicText(doc, 'Dx: ', data.Dosis, x + 0.15, dosisY, textWidth, fontSize + 1, false, true);
+    drawDynamicText(doc, 'Dx: ', data.dosis, x + 0.15, dosisY, textWidth, fontSize + 1, false, true);
 }
 
 /*
@@ -147,21 +145,19 @@ function calculateFontSize(doc, text, maxWidth, maxFontSize = 8, minFontSize = 7
 /**
    * Funcion para generar las etiquetas de tipo 1.
 */
-function generateLargeLabel(doc, data, x, y, config, logo2, logo1) {
+function generateLargeLabel(doc, data, x, y, config, logo1) {
     doc.setLineWidth(config.margin - 1.99);
     doc.rect(x, y, config.largeLabelWidth, config.largeLabelHeight);
 
     const centerX = x + config.largeLabelWidth / 2;
 
     doc.setFontSize(6);
-    doc.text('HOSPITAL MARIA ESPECIALIDADES PEDIÁTRICAS', centerX, y + 0.5, { align: 'center' });
+    doc.text('HOSPITAL RIOS', centerX, y + 0.5, { align: 'center' });
     doc.text('UNIDAD DE FARMACOTERAPIA', centerX, y + 0.79, { align: 'center' });
-    doc.text('MEZCLAS INTRAVENOSAS Y REDUCCIONES', centerX, y + 1.1, { align: 'center' });
+    doc.text('MEZCLAS REDUCCIONES Y INTRAVENOSAS', centerX, y + 1.1, { align: 'center' });
     doc.text('DE MEDICAMENTOS', centerX, y + 1.3, { align: 'center' });
-    doc.text('DGC/UGA-D-FARM-FDU/XXXXXX', centerX, y + 1.6, { align: 'center' });
 
     doc.addImage(logo1, "PNG", x + 0.5, y + 0.2, 1.5, 1.5);
-    doc.addImage(logo2, "JPEG", centerX + 3, y + 0.5, 1.3, 1.3);
 
     const fontSize = 7
     doc.setFontSize(fontSize);
@@ -172,15 +168,15 @@ function generateLargeLabel(doc, data, x, y, config, logo2, logo1) {
     doc.text("Paciente:", x + 0.2, y + 2.10);
     
     doc.setFont("helvetica", "bold"); 
-    doc.text(formatearNombre(data.Paciente), x + doc.getTextWidth("Paciente: ") + 0.2, y + 2.10);
+    doc.text(formatearNombre(data.paciente), x + doc.getTextWidth("Paciente: ") + 0.2, y + 2.10);
     
     doc.setFont("helvetica", "normal"); 
     
-    doc.text(`Médico: ${formatearNombre(data.Medico)}`, x + 0.2, y + 2.38);
+    doc.text(`Médico: ${formatearNombre(data.medico)}`, x + 0.2, y + 2.38);
 
-    drawDynamicText(doc, 'Expediente: ', data.Expediente, x + 0.2, y + 2.65, textWidth - 3.3, fontSize);
+    drawDynamicText(doc, 'Expediente: ', data.expediente, x + 0.2, y + 2.65, textWidth - 3.3, fontSize);
 
-    const salaText = data.Sala ? data.Sala : ' '; //Si la sala no esta definida
+    const salaText = data.sala ? data.sala : ' '; //Si la sala no esta definida
     drawDynamicText(doc, 'Sala: ', salaText, x + 4.8, y + 2.6, textWidth - 5.4, fontSize);
 
     let medY = y + 2.9;
@@ -191,14 +187,14 @@ function generateLargeLabel(doc, data, x, y, config, logo2, logo1) {
 
     doc.setFont("helvetica", "normal"); 
     
-    const dosisHeight = drawDynamicText(doc, 'Dosis: ', data.Dosis, x + 0.2, medY, textWidth, fontSize);
+    const dosisHeight = drawDynamicText(doc, 'Dosis: ', data.dosis, x + 0.2, medY, textWidth, fontSize);
 
     medY += dosisHeight > 0.4 ? dosisHeight + 0.1 : 0.3;
 
     drawDynamicText(doc, 'Especificación: ', data.preparacion, x + 0.2, medY, textWidth, fontSize);
 
     doc.setFontSize(fontSize);
-    doc.text(`Dosis preparadas: ${data.dosisPrep}`, x + 0.2, y + 5.1);
+    doc.text(`Dosis preparadas: ${data.dosis_prep}`, x + 0.2, y + 5.1);
     doc.text(`Usar antes de: ${data.estabilidad.label}`, x + 4, y + 5.1);
 
     const bottomY = y + config.largeLabelHeight;

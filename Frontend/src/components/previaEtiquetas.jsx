@@ -43,41 +43,38 @@ const MedicalLabelPreview = ({ formData = [], tipo }) => {
             <CardContent sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 1 }}>
                 <Box sx={{ textAlign: 'center', mb: 2 }}>
                     <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
-                        HOSPITAL MARIA ESPECIALIDADES PEDIÁTRICAS
+                        HOSPITAL RIOS
                     </Typography>
                     <Typography variant="body2">UNIDAD DE FARMACOTERAPIA</Typography>
-                    <Typography variant="body2">MEZCLAS INTRAVENOSAS Y REDUCCIONES DE MEDICAMENTOS</Typography>
-                    <Typography variant="body2" sx={{ mb: 1 }}>
-                        DGC/UGA-D-FARM-FDU/XXXXXX
-                    </Typography>
+                    <Typography variant="body2">MEZCLAS REDUCCIONES Y INTRAVENOSAS</Typography>
                 </Box>
 
-                <UniqueRow label="Paciente" data={formData.Paciente} />
+                <UniqueRow label="Paciente" data={formData.paciente} />
 
-                <UniqueRow label="Médico" data={formData.Medico} />
+                <UniqueRow label="Médico" data={formData.medico} />
 
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 2 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', flex: '2' }}>
                         <Typography variant="body2" sx={{ fontWeight: 'bold', display: 'inline' }} >Expediente: </Typography>
                         <Typography variant="body2" component="span" sx={{ ml: 1 }}>
-                            {formData.Expediente}
+                            {formData.expediente}
                         </Typography>
                     </Box>
                     <Box sx={{ display: 'flex', alignItems: 'center', flex: '2' }}>
                         <Typography variant="body2" sx={{ fontWeight: 'bold', display: 'inline' }}>Sala: </Typography>
                         <Typography variant="body2" component="span" sx={{ ml: 1 }}>
-                            {formData.Sala}
+                            {formData.sala}
                         </Typography>
                     </Box>
                 </Box>
 
                 <UniqueRow label="Medicamento" data={formData.medicamento} />
-                <UniqueRow label="Dosis" data={formData.Dosis} />
+                <UniqueRow label="Dosis" data={formData.dosis} />
                 <UniqueRow label="Especificación" data={formData.preparacion} />
 
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 2 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', flex: '2' }}>
-                        <UniqueRow label="Dosis preparadas" data={formData.dosisPrep} />
+                        <UniqueRow label="Dosis preparadas" data={formData.dosis_prep} />
                     </Box>
                     <Box sx={{ display: 'flex', alignItems: 'center', flex: '2' }}>
                         <UniqueRow label="Usar antes de" data={formData.estabilidad.label} />
@@ -102,13 +99,13 @@ const MedicalLabelPreview = ({ formData = [], tipo }) => {
             whiteSpace: 'nowrap',
         }}>
             <CardContent sx={{ p: 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
-                <UniqueRow label="Px" data={formData.Paciente} />
+                <UniqueRow label="Px" data={formData.paciente} />
 
-                <UniqueRow label="Ex" data={formData.Expediente} />
+                <UniqueRow label="Ex" data={formData.expediente} />
 
-                <UniqueRow label="Mx" data={formData.Descripcion} />
+                <UniqueRow label="Mx" data={formData.descripcion} />
 
-                <UniqueRow label="Dx" data={formData.Dosis} />
+                <UniqueRow label="Dx" data={formData.dosis} />
 
             </CardContent>
         </Card>

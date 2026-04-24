@@ -12,66 +12,66 @@
 export const validarFiltros = (filtros) => {
     let errores = '  ';
 
-    if (filtros.Id && (parseInt(filtros.Id, 10) <= 0 || isNaN(filtros.Id))) {
+    if (filtros.id && (parseInt(filtros.id, 10) <= 0 || isNaN(filtros.id))) {
         errores += 'El número de receta debe ser mayor que cero.\n';
     }
 
-    if (filtros.Expediente && !/^[0-9]+$/.test(filtros.Expediente.trim())) {
+    if (filtros.expediente && !/^[0-9]+$/.test(filtros.expediente.trim())) {
         errores += 'El expediente debe contener solo números.\n';
     }
 
-    if (filtros.Paciente && !/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/.test(filtros.Paciente.trim())) {
+    if (filtros.paciente && !/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/.test(filtros.paciente.trim())) {
         errores += 'El nombre del paciente tiene caracteres no válidos.\n';
     }
 
-    if (filtros.Estado && !/^[a-zA-Z]$/.test(filtros.Estado.trim())) {
+    if (filtros.estado && !/^[a-zA-Z]$/.test(filtros.estado.trim())) {
         errores += 'El estado debe ser una letra.\n';
     }
 
-    if (filtros.Medico && !/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/.test(filtros.Medico.trim())) {
+    if (filtros.medico && !/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/.test(filtros.medico.trim())) {
         errores += 'El nombre del médico tiene caracteres no válidos.\n';
     }
 
-    if (filtros.FechaReceta && !/^\d{4}-\d{2}-\d{2}$/.test(filtros.FechaReceta.trim())) {
+    if (filtros.fecha_receta && !/^\d{4}-\d{2}-\d{2}$/.test(filtros.fecha_receta.trim())) {
         errores += 'La fecha de la receta no esta en el formato correcto.\n';
     }
 
-    if (filtros.Hora && !/^([01]\d|2[0-3]):([0-5]\d)$/.test(filtros.Hora.trim())) {
+    if (filtros.hora && !/^([01]\d|2[0-3]):([0-5]\d)$/.test(filtros.hora.trim())) {
         errores += 'La hora no esta en el formato correcto.\n';
     }
 
-    if (filtros.FechaAtendido && !/^\d{4}-\d{2}-\d{2}$/.test(filtros.FechaAtendido.trim())) {
+    if (filtros.fecha_atendido && !/^\d{4}-\d{2}-\d{2}$/.test(filtros.fecha_atendido.trim())) {
         errores += 'La fecha atendido no esta en el formato correcto.\n';
     }
 
-    if (filtros.UGC && parseInt(filtros.UGC, 10) <= 0) {
+    if (filtros.ugc && parseInt(filtros.ugc, 10) <= 0) {
         errores += 'El código de UGC ser mayor que cero.\n';
     }
 
-    if ((filtros.UsuarioAprueba || filtros.UsuarioAtendido) && (!/^\w+$/.test(filtros.UsuarioAtendido) || !/^\w+$/.test(filtros.UsuarioAprueba))) {
+    if ((filtros.usuario_aprueba || filtros.usuario_atendido) && (!/^\w+$/.test(filtros.usuario_atendido) || !/^\w+$/.test(filtros.usuario_aprueba))) {
         errores += 'El nombre de usuario debe ser solo una palabra.\n';
     }
 
-    if (filtros.Modulo && filtros.Modulo.length > 2) {
+    if (filtros.modulo && filtros.modulo.length > 2) {
         errores += 'El módulo debe tener dos caracteres.\n';
     }
 
-    if (filtros.fechaInicio && !/^\d{4}-\d{2}-\d{2}$/.test(filtros.fechaInicio.trim())) {
+    if (filtros.fecha_inicio && !/^\d{4}-\d{2}-\d{2}$/.test(filtros.fecha_inicio.trim())) {
         errores += 'Fecha inicio no esta en el formato correcto.\n';
     }
 
-    if (filtros.fechaFin && !/^\d{4}-\d{2}-\d{2}$/.test(filtros.fechaFin.trim())) {
+    if (filtros.fecha_fin && !/^\d{4}-\d{2}-\d{2}$/.test(filtros.fecha_fin.trim())) {
         errores += 'Fecha fin no esta en el formato correcto.\n';
     }
 
-    if ((filtros.fechaInicio && !filtros.fechaFin) || (!filtros.fechaInicio && filtros.fechaFin)) {
+    if ((filtros.fecha_inicio && !filtros.fecha_fin) || (!filtros.fecha_inicio && filtros.fecha_fin)) {
         errores += 'Debe ingresar valores para fecha fin y fecha inicio.\n';
     }
 
-    if (filtros.fechaInicio && filtros.fechaFin) {
-        const fechaInicio = new Date(filtros.fechaInicio);
-        const fechaFin = new Date(filtros.fechaFin);
-        if (fechaFin < fechaInicio) {
+    if (filtros.fecha_inicio && filtros.fecha_fin) {
+        const fecha_inicio = new Date(filtros.fecha_inicio);
+        const fecha_fin = new Date(filtros.fecha_fin);
+        if (fecha_fin < fecha_inicio) {
             errores += 'Fecha inicio no puede ser mayor que la fecha fin.\n';
         }
     }
@@ -85,7 +85,7 @@ export const validarFiltros = (filtros) => {
 export const validarFiltrosHistorial = (filtros) => {
     let errores = '  ';
 
-    if (filtros.usuarioCreacion && !/^\w+$/.test(filtros.usuarioCreacion)) {
+    if (filtros.usuario_creacion && !/^\w+$/.test(filtros.usuario_creacion)) {
         errores += 'El nombre de usuario debe ser solo una palabra.\n';
     }
 
@@ -93,11 +93,11 @@ export const validarFiltrosHistorial = (filtros) => {
         errores += 'El formato del campo equipo no es válido.\n';
     }
 
-    if (filtros.fechaCreacion && !/^\d{4}-\d{2}-\d{2}$/.test(filtros.fechaCreacion.trim())) {
+    if (filtros.fechaCreacion && !/^\d{4}-\d{2}-\d{2}$/.test(filtros.fecha_creacion.trim())) {
         errores += 'La fecha no está en el formato correcto.\n';
     }
 
-    if (filtros.idReceta && (parseInt(filtros.idReceta, 10) <= 0 || isNaN(filtros.idReceta))) {
+    if (filtros.id_receta && (parseInt(filtros.id_receta, 10) <= 0 || isNaN(filtros.id_receta))) {
         errores += 'El número de receta debe ser mayor que cero.\n';
     }
 
@@ -110,25 +110,25 @@ export const validarFiltrosHistorial = (filtros) => {
 export const validarFiltrosPacientes = (filtros) => {
     let errores = '  ';
 
-    if (filtros.ordenServicio && !/^[Pp]\d+$/.test(filtros.ordenServicio)) {
+    if (filtros.orden_servicio && !/^[Pp]\d+$/.test(filtros.orden_servicio)) {
         errores += 'La orden de servicio debe iniciar con la letra P seguida de números.\n';
     }
 
-    if (filtros.CodExpediente && !/^[0-9]+$/.test(filtros.CodExpediente)) {
+    if (filtros.cod_expediente && !/^[0-9]+$/.test(filtros.cod_expediente)) {
         errores += 'El expediente debe contener solo números.\n';
     }
 
-    if (filtros.NombrePaciente && !/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/.test(filtros.NombrePaciente)) {
+    if (filtros.nombre_paciente && !/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/.test(filtros.nombre_paciente)) {
         errores += 'El nombre del paciente tiene caracteres no válidos.\n';
     }
 
-    if (filtros.fechaCita && !/^\d{4}-\d{2}-\d{2}$/.test(filtros.fechaCita.trim())) {
+    if (filtros.fechaCita && !/^\d{4}-\d{2}-\d{2}$/.test(filtros.fecha_cita.trim())) {
         errores += 'La fecha no está en el formato correcto.\n';
     }
-    if (filtros.DoctorIngresa && !/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/.test(filtros.DoctorIngresa)) {
+    if (filtros.doctor_ingresa && !/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/.test(filtros.doctor_ingresa)) {
         errores += 'El nombre del doctor tiene caracteres no válidos.\n';
     }
-    if (filtros.UGC && (parseInt(filtros.UGC, 10) <= 0 || isNaN(filtros.UGC))) {
+    if (filtros.UGC && (parseInt(filtros.ugc, 10) <= 0 || isNaN(filtros.ugc))) {
         errores += 'El código de UGC ser mayor que cero.\n';
     }
 
@@ -145,11 +145,11 @@ export const validarReporte = (filtros) => {
         errores += 'El número de receta debe ser mayor que cero.\n';
     }
 
-    if (filtros.Expediente && !/^[0-9]+$/.test(filtros.Expediente.trim())) {
+    if (filtros.expediente && !/^[0-9]+$/.test(filtros.expediente.trim())) {
         errores += 'El expediente debe contener solo números.\n';
     }
 
-    if (filtros.Paciente && !/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/.test(filtros.Paciente.trim())) {
+    if (filtros.paciente && !/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/.test(filtros.paciente.trim())) {
         errores += 'El nombre del paciente tiene caracteres no válidos.\n';
     }
 

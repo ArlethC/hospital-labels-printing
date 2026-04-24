@@ -13,17 +13,17 @@ import {
 } from '@mui/material';
 
 const MedicamentoCheckbox = ({ medicamento, etiqueta, handleCheckboxChange, handleQuantityChange, errors, idPrefix }) => {
-    const isChecked = etiqueta.some(item => item.id === medicamento.IdMed);
-    const quantity = etiqueta.find(item => item.id === medicamento.IdMed)?.value || 1;
+    const isChecked = etiqueta.some(item => item.id === medicamento.id_med);
+    const quantity = etiqueta.find(item => item.id === medicamento.id_med)?.value || 1;
 
     const handleChange = (event) => {
         event.stopPropagation();
-        handleCheckboxChange(medicamento.IdMed, event.target.checked);
+        handleCheckboxChange(medicamento.id_med, event.target.checked);
     };
 
     const handleQuantityInputChange = (event) => {
         event.stopPropagation();
-        handleQuantityChange(medicamento.IdMed, event.target.value);
+        handleQuantityChange(medicamento.id_med, event.target.value);
     };
 
     return (
@@ -45,7 +45,7 @@ const MedicamentoCheckbox = ({ medicamento, etiqueta, handleCheckboxChange, hand
                     onClick: (e) => e.stopPropagation(),
                     onMouseDown: (e) => e.stopPropagation()
                 }}
-                id={`${idPrefix}-${medicamento.IdMed}`}
+                id={`${idPrefix}-${medicamento.id_med}`}
                 checked={isChecked}
                 onChange={handleChange}
                 onFocus={(event) => event.preventDefault()}
@@ -70,8 +70,8 @@ const MedicamentoCheckbox = ({ medicamento, etiqueta, handleCheckboxChange, hand
                     variant="outlined"
                     type="number"
                     size="small"
-                    error={!!errors[medicamento.IdMed]?.[idPrefix]}
-                    helperText={errors[medicamento.IdMed]?.[idPrefix] || ""}
+                    error={!!errors[medicamento.id_med]?.[idPrefix]}
+                    helperText={errors[medicamento.id_med]?.[idPrefix] || ""}
                     sx={{ width: "100%" }}
                     slotProps={{
                         inputProps: {

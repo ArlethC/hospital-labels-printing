@@ -11,30 +11,30 @@ class ModeloReceta {
     constructor() {
         //Esquema para validar los datos que se reciben para filtrar las recetas
         this.schema = Joi.object({
-            Id: Joi.number().integer().positive(),
-            Expediente: Joi.string().max(20).pattern(/^[0-9]+$/).empty(''),
-            Paciente: Joi.string().pattern(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/).empty(''),
-            FechaReceta: Joi.date().iso().custom((value) => {
+            id: Joi.number().integer().positive(),
+            expediente: Joi.string().max(20).pattern(/^[0-9]+$/).empty(''),
+            paciente: Joi.string().pattern(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/).empty(''),
+            fecha_receta: Joi.date().iso().custom((value) => {
                 const fechaSinHora = new Date(value).toISOString().split('T')[0];
                 return fechaSinHora;
             }),
-            Hora: Joi.string().empty(' '),
-            Medico: Joi.string().max(80).pattern(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/).empty(' '),
-            Estado: Joi.string().length(1),
-            UGC: Joi.number().integer().positive(),
+            hora: Joi.string().empty(' '),
+            medico: Joi.string().max(80).pattern(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ' -]+$/).empty(' '),
+            estado: Joi.string().length(1),
+            ugc: Joi.number().integer().positive(),
             //las fechas estan en formato ISO e incluyen la hora, con este cambio se elimina la hora de las fecha.
-            FechaAtendido: Joi.date().iso().custom((value) => {
+            fecha_atendido: Joi.date().iso().custom((value) => {
                 const fechaSinHora = new Date(value).toISOString().split('T')[0];
                 return fechaSinHora;
             }),
-            UsuarioAtendido: Joi.string().max(20).pattern(/^\w+$/).empty(' '),
-            Modulo: Joi.string().max(2).empty(' '),
-            UsuarioAprueba: Joi.string().max(20).pattern(/^\w+$/).empty(' '),
-            fechaFin: Joi.date().iso().custom((value) => {
+            usuario_atiende: Joi.string().max(20).pattern(/^\w+$/).empty(' '),
+            modulo: Joi.string().max(2).empty(' '),
+            usuario_aprueba: Joi.string().max(20).pattern(/^\w+$/).empty(' '),
+            fecha_fin: Joi.date().iso().custom((value) => {
                 const fechaSinHora = new Date(value).toISOString().split('T')[0];
                 return fechaSinHora;
             }),
-            fechaInicio: Joi.date().iso().custom((value) => {
+            fecha_inicio: Joi.date().iso().custom((value) => {
                 const fechaSinHora = new Date(value).toISOString().split('T')[0];
                 return fechaSinHora;
             })
@@ -57,15 +57,14 @@ class ModeloReceta {
 
             const parametros = [limite , offset, diasDiferencia ];
 
-            let consulta = `SELECT R.id_receta AS Id, R.id_paciente AS Expediente, R.nombre_paciente AS Paciente, 
-            R.fecha_receta AS FechaReceta, TO_CHAR(R.fecha_receta, 'HH:mm') AS Hora,
-            M.nombre_medico AS Medico, R.estado_receta, CatalogoUGC.valor_catalogo AS UGC, R.fecha_receta_atendida, 
-            R.usuario_atiende, R.nombre_modulo, R.usuario_aprueba, COUNT(*) OVER () AS TotalRows
+            let consulta = `SELECT R.id_receta AS id, R.id_paciente AS expediente, R.nombre_paciente AS paciente, 
+            R.fecha_receta, TO_CHAR(R.fecha_receta, 'HH:mm') AS hora, M.nombre_medico AS medico, R.estado_receta AS estado, CatalogoUGC.valor_catalogo AS ugc, R.fecha_receta_atendida as fecha_atendido, 
+            R.usuario_atiende, R.nombre_modulo modulo, R.usuario_aprueba, COUNT(*) OVER () AS totalrows
             FROM receta_medica R INNER JoiN medicos M ON R.id_medico = M.id_medico 
                 INNER JoiN
                 (SELECT id_valor_catalogo,valor_catalogo  FROM valores_catalogo_medico  WHERE id_catalogo = 1) as CatalogoUGC
                 ON  R.id_unidad_gestion_clinica = CatalogoUGC.id_valor_catalogo
-            WHERE R.estado_receta <> 'A' AND (EXTRACT(DAY FROM R.fecha_receta - NOW()) <= $3)`;
+            WHERE R.estado_receta <> 'A' AND (EXTRACT(DAY FROM NOW() - R.fecha_receta) <= $3)`;
 
             if (filtros) {
                 const variablesFiltro = this.crearQueryFiltros(filtros);
@@ -80,17 +79,17 @@ class ModeloReceta {
             let totalFilas = 0;
 
             if (recetas.rows.length > 0) {
-                totalFilas = recetas.rows[0].TotalRows;
+                totalFilas = recetas.rows[0].totalrows;
 
                 recetas.rows.forEach(item => {
-                    const [year, month, day] = item.FechaReceta.toISOString().slice(0, 10).split('-');
-                    item.FechaReceta = `${day}/${month}/${year}`;
+                    const [year, month, day] = item.fecha_receta.toISOString().slice(0, 10).split('-');
+                    item.fecha_receta = `${day}/${month}/${year}`;
 
-                    if (item.FechaAtendido) {
-                        const [year1, month1, day1] = item.FechaAtendido.toISOString().slice(0, 10).split('-');
-                        item.FechaAtendido = `${day1}/${month1}/${year1}`;
+                    if (item.fecha_atendido) {
+                        const [year1, month1, day1] = item.fecha_atendido.toISOString().slice(0, 10).split('-');
+                        item.fecha_atendido = `${day1}/${month1}/${year1}`;
                     }
-                    delete item['TotalRows'];
+                    delete item['totalrows'];
                 });
             }
 
@@ -113,14 +112,14 @@ class ModeloReceta {
         try {
             const parametro = [idReceta];
 
-            const consulta = `SELECT DetR.id_detalle_receta AS IdMed, DetR.codigo_medicamento Articulo, DetR.medicamento_descripcion Descripcion, DetR.cantidad Cantidad, 
-DetE.cantidad_entregada AS cantidadEntrega, DetR.dosis AS Dosis, DetR.observaciones AS Observaciones,
+            const consulta = `SELECT DetR.id_detalle_receta AS id_med, DetR.codigo_medicamento articulo, DetR.medicamento_descripcion descripcion, DetR.cantidad cantidad, 
+DetE.cantidad_entregada , DetR.dosis AS dosis, DetR.observaciones,
 CASE 
     WHEN EXISTS ( SELECT 1 FROM historial_etiquetas_elaboradas 
 		WHERE id_detalle_receta = DetR.id_detalle_receta
     ) THEN 1
     ELSE 0
-END AS yaImpreso
+END AS yaimpreso
 FROM 
     receta_medica R 
     INNER JOIN detalle_receta_medica DetR
@@ -137,75 +136,7 @@ WHERE
             throw error;
         }
     }
-
-    async citasPaciente(idReceta) {
-        try {
-            const datosReceta = await this.datosCita(idReceta);
-
-            if (datosReceta.length == 0) {
-                return { error: 'La receta no existe' };
-            }
-
-            const parametros = [datosReceta[0].Expediente];
-
-            const consulta1 = `SELECT Cita.fecha_cita AS FechaCita, EspC.nombre_especialidad as Especialidad, MedC.nombre_medico as Medico
-FROM cita_medica Cita INNER JOIN
-     medicos MedC ON MedC.id_medico = Cita.id_medico INNER JOIN
-     especialidades EspC ON MedC.id_especialidad = EspC.id_especialidad
-WHERE (cancelada IS NULL OR cancelada <> TRUE) AND id_paciente = $1 AND Cita.fecha_cita >= NOW()::Date
-ORDER BY Cita.fecha_cita`;
-
-            const consulta2 = `SELECT OQ.fecha_propuesta AS FechaCita, ch.valor_catalogo AS UGC, CM.nombre_medico AS Medico
-FROM cita_quirurgica OQ INNER JoiN 
-(SELECT id_valor_catalogo,valor_catalogo  FROM valores_catalogo_medico  WHERE id_catalogo = 1) CH ON CH.id_valor_catalogo = OQ.id_unidad_gestion_clinica INNER JoiN
-  medicos CM ON CM.id_medico = OQ.id_medico
-WHERE fecha_propuesta IS NOT NULL AND cancelada <> TRUE AND OQ.id_paciente = $1 AND OQ.fecha_propuesta >= NOW()::Date
-ORDER BY OQ.fecha_propuesta`;
- 
-            const citasMedicas = await bd.consultaBD(consulta1, parametros);
-
-            citasMedicas.rows.forEach(item => {
-                const [year, month, day] = item.FechaCita.toISOString().slice(0, 10).split('-');
-                item.FechaCita = `${day}/${month}/${year}`;
-            });
-
-            const citasQuirurgicas = await bd.consultaBD(consulta2, parametros);
-
-            citasQuirurgicas.rows.forEach(item => {
-                const [year, month, day] = item.FechaCita.toISOString().slice(0, 10).split('-');
-                item.FechaCita = `${day}/${month}/${year}`;
-            });
-
-            return {
-                Medicas: citasMedicas.rows,
-                Quirurgicas: citasQuirurgicas.rows
-            };
-        } catch (error) {
-            throw error;
-        }
-    }
-
-    /*
-        Obtiene el expediente y la fecha de una receta que se usan para buscar las proximas citas del paciente
-        @param {number} idReceta- el id de la receta
-        @return el espediente del cliente y fecha de la receta
-        @throws Errores de consulta a la base de datos
-    */
-    async datosCita(idReceta) {
-        try {
-            const parametro = [idReceta ];
-            const consulta = `SELECT R.id_paciente AS Expediente
-FROM receta_medica R
-WHERE  R.id_paciente = $1 AND R.estado_receta <> 'A' `;
-
-            const datosReceta = await bd.consultaBD(consulta, parametro);
-
-            return datosReceta.rows;
-        } catch (error) {
-            throw error;
-        }
-    }
-
+   
     validarDatos(datos) {
         return this.schema.validate(datos, { abortEarly: false });
     }
@@ -235,27 +166,27 @@ WHERE  R.id_paciente = $1 AND R.estado_receta <> 'A' `;
     crearQueryFiltros(datos) {
         const parametros = [];
         let query = '';
-        const indice = 4;
+        let indice = 4;
 
         //las columnas que se comparan con el signo "=" 
         //el valor de cada clave es el nombre de la columna en la base de datos
         const columnasNumericas = {
-            Id: 'id_receta',
-            Estado: 'estado_receta',
-            UGC: 'CatalogoUGC.id_valor_catalogo',
-            Modulo: 'nombre_modulo',
+            id: 'id_receta',
+            estado: 'estado_receta',
+            ugc: 'CatalogoUGC.id_valor_catalogo',
+            modulo: 'nombre_modulo',
+            fecha_receta: 'fecha_receta::date',
+            fecha_atendido: 'fecha_receta_atendida::date',
         };
 
         //las columnas que se comparan usando LIKE
         const columnasCadena = {
-            Expediente: 'R.id_paciente',
-            Paciente: 'R.nombre_paciente',
-            FechaReceta: 'fecha_receta::Date',
-            Hora: `TO_CHAR(R.fecha_receta, 'HH:mm')`,
-            FechaAtendido: 'fecha_receta::Date',
-            Medico: 'M.nombre_medico',
-            UsuarioAtendido: 'usuario_aprueba',
-            UsuarioAprueba: 'usuario_atiende',
+            expediente: 'R.id_paciente',
+            paciente: 'R.nombre_paciente',
+            hora: `TO_CHAR(R.fecha_receta, 'HH:mm')`,
+            medico: 'M.nombre_medico',
+            usuario_atiende: 'usuario_atiende' ,
+            usuario_aprueba: 'usuario_aprueba',
         };
 
         Object.keys(datos).forEach(clave => {
@@ -266,19 +197,18 @@ WHERE  R.id_paciente = $1 AND R.estado_receta <> 'A' `;
                 indice++;
 
             } else if (clave in columnasCadena) {
-                query += ` AND (${columnasCadena[clave]} LIKE $${indice})`;
+                query += ` AND (${columnasCadena[clave]} ILIKE $${indice})`;
                 parametros.push(`%${datos[clave]}%`);
                 indice++;
 
-            } else if (clave == 'fechaInicio') {
+            } else if (clave == 'fecha_inicio') {
                 query += ` AND (fecha_receta::Date BETWEEN $${indice} AND $${indice+1})`;
                 parametros.push(datos[clave]);
-                parametros.push(datos['fechaFin']);
+                parametros.push(datos['fecha_fin']);
                 indice++;
             }
 
         });
-
         return {
             parametros: parametros,
             query: query
@@ -292,7 +222,7 @@ WHERE  R.id_paciente = $1 AND R.estado_receta <> 'A' `;
     */
     async obtenerUGC() {
         try {
-            const consulta = `SELECT id_valor_catalogo,valor_catalogo FROM valores_catalogo_medico  WHERE id_catalogo = 1 AND activo = TRUE`;
+            const consulta = `SELECT id_valor_catalogo codigo,valor_catalogo valor FROM valores_catalogo_medico  WHERE id_catalogo = 1 AND activo = TRUE`;
 
             const resultado = await bd.consultaBD(consulta);
 
@@ -309,7 +239,7 @@ WHERE  R.id_paciente = $1 AND R.estado_receta <> 'A' `;
     */
     async obtenerModulos() {
         try {
-            const consulta = `SELECT nombre_modulo FROM receta_medica GROUP BY nombre_modulo`;
+            const consulta = `SELECT nombre_modulo modulo FROM receta_medica GROUP BY nombre_modulo`;
 
             const resultado = await bd.consultaBD(consulta);
 
@@ -326,7 +256,7 @@ WHERE  R.id_paciente = $1 AND R.estado_receta <> 'A' `;
     */
     async obtenerEstado() {
         try {
-            const consulta = `SELECT estado_receta FROM receta_medica GROUP BY estado_receta HAVING estado_receta <> 'A'`;
+            const consulta = `SELECT estado_receta estado FROM receta_medica GROUP BY estado_receta HAVING estado_receta <> 'A'`;
 
             const resultado = await bd.consultaBD(consulta);
 

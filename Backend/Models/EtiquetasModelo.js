@@ -29,7 +29,7 @@ class ModeloEtiqueta {
         this.schemaForm = Joi.object({
             id: Joi.number().integer().positive().required(),
             preparacion: Joi.string().required(),
-            dosisPrep: Joi.number().integer().positive().required(),
+            dosis_prep: Joi.number().integer().positive().required(),
             estabilidad: Joi.object({
                 value: Joi.number().integer().positive(),
                 label: Joi.string()
@@ -48,8 +48,9 @@ class ModeloEtiqueta {
     async obtenerDetalleEtiqueta1(idReceta, lista) {
         try {
             const parametros = [idReceta];
-            let query = `SELECT id_detalle_receta, R.nombre_paciente AS Paciente, R.id_paciente AS Expediente, DetR.medicamento_descripcion AS medicamento ,
-DetR.dosis as Dosis, salas.nombre_sala As Sala, M.nombre_medico AS Medico    
+
+            let query = `SELECT id_detalle_receta, R.nombre_paciente AS paciente, R.id_paciente AS expediente, DetR.medicamento_descripcion AS medicamento ,
+DetR.dosis as dosis, salas.nombre_sala As sala, M.nombre_medico AS medico    
 FROM camas cama INNER JOIN 
 	habitaciones ON cama.id_habitacion = habitaciones.id_sala 
 	INNER JOIN salas ON habitaciones.id_sala = salas.id_sala 
@@ -80,11 +81,13 @@ WHERE R.id_receta = $1 AND R.estado_receta <> 'A' AND id_detalle_receta IN (`
     async obtenerDetalleEtiqueta2(idReceta, lista) {
         try {
             const parametros = [idReceta];
-            let query = `SELECT id_detalle_receta, R.nombre_paciente AS Paciente, R.id_paciente AS Expediente, DetR.medicamento_descripcion, 
-    DetR.dosis as Dosis
+
+            let query = `SELECT id_detalle_receta, R.nombre_paciente AS paciente, R.id_paciente AS expediente, DetR.medicamento_descripcion descripcion, 
+    DetR.dosis as dosis
     FROM receta_medica R INNER JOIN detalle_receta_medica DetR
 	    ON	R.id_receta = DetR.id_receta
     WHERE  R.id_receta = $1 AND R.estado_receta <> 'A' AND id_detalle_receta IN ( `
+
 
             const nuevaquery = this.crearQueryEtiquetas(query, parametros, lista);
 
@@ -127,9 +130,9 @@ WHERE R.id_receta = $1 AND R.estado_receta <> 'A' AND id_detalle_receta IN (`
 
                     try {
                         const resultado = await bd.consultaBD(query, parametros);
-                        resultados.push({ id: firstElement, status: 'success', resultado });
+                        resultados.push({ id: firstElement, status: 'success' });
                     } catch (error) {
-                        resultados.push({ id: firstElement, status: 'error', error });
+                        resultados.push({ id: firstElement, status: 'error' });
                     }
                 };
             }
@@ -151,7 +154,7 @@ WHERE R.id_receta = $1 AND R.estado_receta <> 'A' AND id_detalle_receta IN (`
                     const mapa = {
                         id: 'id_detalle_receta',
                         preparacion: 'observacion_preparacion',
-                        dosisPrep: 'cant_dosis_preparadas',
+                        dosis_prep: 'cant_dosis_preparadas',
                         estabilidad: 'id_estabilidad'
                     };
 
@@ -174,14 +177,14 @@ WHERE R.id_receta = $1 AND R.estado_receta <> 'A' AND id_detalle_receta IN (`
 
                     const placeholders = parametros.map((_, i) => `$${i + 1}`);
 
-                    const query = `INSERT INTO historial_etiquetas_elaboradas (${columnas.join(', ')}, usuario_creacion, ip_equipo_creacion, cant_etiquetas, tipo_etiquetatipo_etiqueta)
-                    VALUES( ${placeholders.join(', ')}, $5, $6, %7, 'I')`;
+                    const query = `INSERT INTO historial_etiquetas_elaboradas (${columnas.join(', ')}, usuario_creacion, ip_equipo_creacion, cant_etiquetas, tipo_etiqueta)
+                    VALUES( ${placeholders.join(', ')}, 'I')`;
 
                     try {
                         const resultado = await bd.consultaBD(query, parametros);
-                        resultados.push({ id: firstElement, status: 'success', resultado });
+                        resultados.push({ id: firstElement, status: 'success' });
                     } catch (error) {
-                        resultados.push({ id: firstElement, status: 'error', error });
+                        resultados.push({ id: firstElement, status: 'error' });
                     }
                 } else {
                     resultados.push({ id: firstElement, status: 'not_found' });
@@ -203,9 +206,12 @@ WHERE R.id_receta = $1 AND R.estado_receta <> 'A' AND id_detalle_receta IN (`
     }
 
     crearQueryEtiquetas(query, parametros, lista) {
+        let indice = 2;
+
         lista.forEach((medicamento, index) => {
             parametros.push(medicamento);
-            query += `$${index},`
+            query += `$${indice},`;
+            indice++
         });
 
         //eliminar la ultima coma de la variable query
@@ -220,7 +226,7 @@ WHERE R.id_receta = $1 AND R.estado_receta <> 'A' AND id_detalle_receta IN (`
 
     async obtenerEstabilidad() {
         try {
-            const consulta = `SELECT id_valor_catalogo as value, valor_catalogo as label FROM valores_catalogo_medico WHERE id_catalogo = 2 AND Activo = 1 `;
+            const consulta = `SELECT id_valor_catalogo as value, valor_catalogo as label FROM valores_catalogo_medico WHERE id_catalogo = 2 AND activo = TRUE`;
 
             const resultado = await bd.consultaBD(consulta);
             return resultado.rows
