@@ -81,7 +81,6 @@ const PacientesTable = () => {
                     label: ugc.valor,
                 })),
     },
-
   ];
 
   /**
@@ -113,7 +112,7 @@ const PacientesTable = () => {
   };
 
   useEffect(() => {
-    actualizarDatos(1, 10);
+    actualizarDatos(1, rowsPerPage);
   }, []);
 
   // Manejador de cambio de página

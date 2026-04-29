@@ -72,7 +72,7 @@ const Reporte2 = () => {
   };
 
   useEffect(() => {
-    actualizarDatos(1, 10);
+    actualizarDatos(1, rowsPerPage);
   }, []);
 
   // Manejador de cambio de página

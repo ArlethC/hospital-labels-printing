@@ -75,7 +75,7 @@ const Recetas = () => {
     };
 
     useEffect(() => {
-        actualizarDatos(1, 10);
+        actualizarDatos(1, rowsPerPage);
         const rol = sessionStorage.getItem("role");
 
         if (rol.includes(1)) {

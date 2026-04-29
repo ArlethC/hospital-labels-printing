@@ -28,7 +28,7 @@ import FlexibleDataTable from '../components/table';
 const Historial = () => {
     //Variables para la paginación
     const [page, setPage] = useState(0);
-    const [rowsPerPage, setRowsPerPage] = useState(10);
+    const [rowsPerPage, setRowsPerPage] = useState(5);
 
     const [bitacora, setBitacora] = useState({
         datos: [],
@@ -76,7 +76,7 @@ const Historial = () => {
     };
 
     useEffect(() => {
-        actualizarDatos(1, 10);
+        actualizarDatos(1, rowsPerPage);
     }, []);
 
     // Manejador de cambio de página
