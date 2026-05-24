@@ -9,6 +9,9 @@ Además, expone información relevante para el área de farmacia, como las citas
 
 Optimizar y automatizar la generación de etiquetas hospitalarias, reduciendo errores humanos y mejorando el acceso a información crítica para el personal de farmacia.
 
+## 🔗 Demo
+https://youtu.be/9KdheL2fxlc 
+
 ## 💻 Tecnologías utilizadas
 - React js
 - Material UI 
